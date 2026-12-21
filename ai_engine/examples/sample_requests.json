@@ -1,0 +1,268 @@
+[
+  {
+    "id": "case01",
+    "scenario": "very_vague",
+    "request": "I need a website for my business. Make it look good and work well.",
+    "gold": {
+      "requirements": [
+        {"evidence": "I need a website for my business", "classification": "confirmed"},
+        {"evidence": "Make it look good and work well", "classification": "unclear"}
+      ],
+      "missing": [["purpose", "type of business", "what the business", "goal", "functionality", "features"], ["budget", "cost"], ["deadline", "timeline"], ["content", "pages"]],
+      "contradictions": []
+    }
+  },
+  {
+    "id": "case02",
+    "scenario": "highly_detailed",
+    "request": "Build an internal inventory management web application for our warehouse in Pune using React for the frontend and Django REST Framework with PostgreSQL 15 for the backend. Staff must log in with company Google accounts (OAuth 2.0). The dashboard must show stock levels per item and warehouse zone and refresh every 30 seconds. Managers must be able to export stock reports as CSV and PDF. The system must support 50 concurrent users and every page must load in under 2 seconds. Deploy on AWS in the ap-south-1 region using Docker and GitHub Actions for CI/CD. Budget is INR 4,00,000 and the final delivery date is 15 March 2027. Rajesh Kumar from our operations team will approve designs and provide test data.",
+    "gold": {
+      "requirements": [
+        {"evidence": "inventory management web application", "classification": "confirmed"},
+        {"evidence": "React for the frontend", "classification": "confirmed"},
+        {"evidence": "Django REST Framework with PostgreSQL 15 for the backend", "classification": "confirmed"},
+        {"evidence": "log in with company Google accounts (OAuth 2.0)", "classification": "confirmed"},
+        {"evidence": "show stock levels per item and warehouse zone", "classification": "confirmed"},
+        {"evidence": "refresh every 30 seconds", "classification": "confirmed"},
+        {"evidence": "export stock reports as CSV and PDF", "classification": "confirmed"},
+        {"evidence": "support 50 concurrent users", "classification": "confirmed"},
+        {"evidence": "load in under 2 seconds", "classification": "confirmed"},
+        {"evidence": "Deploy on AWS in the ap-south-1 region using Docker and GitHub Actions for CI/CD", "classification": "confirmed"},
+        {"evidence": "Budget is INR 4,00,000", "classification": "confirmed"},
+        {"evidence": "the final delivery date is 15 March 2027", "classification": "confirmed"},
+        {"evidence": "Rajesh Kumar from our operations team will approve designs and provide test data", "classification": "confirmed"}
+      ],
+      "missing": [["migrat", "existing data", "legacy"], ["maintenance", "support", "warranty", "after delivery"]],
+      "contradictions": []
+    }
+  },
+  {
+    "id": "case03",
+    "scenario": "missing_deadline",
+    "request": "Create a mobile app for our gym members to book classes and pay for memberships. It should have a class schedule, booking and cancellation, and push notifications for reminders. We want it on both iOS and Android.",
+    "gold": {
+      "requirements": [
+        {"evidence": "mobile app for our gym members", "classification": "confirmed"},
+        {"evidence": "book classes and pay for memberships", "classification": "confirmed"},
+        {"evidence": "a class schedule", "classification": "confirmed"},
+        {"evidence": "booking and cancellation", "classification": "confirmed"},
+        {"evidence": "push notifications for reminders", "classification": "confirmed"},
+        {"evidence": "both iOS and Android", "classification": "confirmed"}
+      ],
+      "missing": [["deadline", "timeline", "delivery date", "launch"], ["payment gateway", "payment provider", "payment method", "payment"], ["backend", "admin", "dashboard"], ["budget", "cost"]],
+      "contradictions": []
+    }
+  },
+  {
+    "id": "case04",
+    "scenario": "ambiguous_deadline",
+    "request": "We need a landing page for our new product launch built quickly, ideally before the end of next quarter or whenever you can manage. It needs a contact form and an email signup box.",
+    "gold": {
+      "requirements": [
+        {"evidence": "landing page for our new product launch", "classification": "confirmed"},
+        {"evidence": "built quickly", "classification": "unclear"},
+        {"evidence": "before the end of next quarter or whenever you can manage", "classification": "unclear"},
+        {"evidence": "a contact form", "classification": "confirmed"},
+        {"evidence": "an email signup box", "classification": "confirmed"}
+      ],
+      "missing": [["design", "branding", "content", "copy"], ["hosting", "domain"], ["email service", "mailchimp", "newsletter tool", "email provider"]],
+      "contradictions": []
+    }
+  },
+  {
+    "id": "case05",
+    "scenario": "contradictory",
+    "request": "We need a mobile game with 3D graphics, multiplayer for up to 100 players and 50 levels. The project must be completed within 10 days and the total budget is 500 dollars. Players should be able to play without any internet connection, and all player progress must be synced in real time to a central server.",
+    "gold": {
+      "requirements": [
+        {"evidence": "mobile game with 3D graphics", "classification": "confirmed"},
+        {"evidence": "multiplayer for up to 100 players", "classification": "confirmed"},
+        {"evidence": "50 levels", "classification": "confirmed"},
+        {"evidence": "completed within 10 days", "classification": "confirmed"},
+        {"evidence": "the total budget is 500 dollars", "classification": "confirmed"},
+        {"evidence": "play without any internet connection", "classification": "confirmed"},
+        {"evidence": "synced in real time to a central server", "classification": "confirmed"}
+      ],
+      "missing": [["platform", "ios", "android"], ["server", "hosting", "backend", "infrastructure"], ["art", "assets", "design", "gameplay"]],
+      "contradictions": [
+        ["play without any internet connection", "synced in real time to a central server"],
+        ["completed within 10 days", "3D graphics, multiplayer for up to 100 players and 50 levels"]
+      ]
+    }
+  },
+  {
+    "id": "case06",
+    "scenario": "no_functional",
+    "request": "We want to improve how our customers see our brand. Our competitors seem to be doing better online and we feel left behind. We need help to fix this soon.",
+    "gold": {
+      "requirements": [
+        {"evidence": "improve how our customers see our brand", "classification": "unclear"},
+        {"evidence": "fix this soon", "classification": "unclear"}
+      ],
+      "missing": [["deliverable", "scope", "service", "what is needed"], ["budget", "cost"], ["channel", "website", "social media", "platform"], ["deadline", "timeline", "date"]],
+      "contradictions": []
+    }
+  },
+  {
+    "id": "case07",
+    "scenario": "technical_constraints",
+    "request": "Migrate our existing Flask API to FastAPI without changing any endpoint URLs or response formats. It must run on Python 3.11, keep using our existing PostgreSQL database, and must not require any new paid services. Existing unit tests must continue to pass.",
+    "gold": {
+      "requirements": [
+        {"evidence": "Migrate our existing Flask API to FastAPI", "classification": "confirmed"},
+        {"evidence": "without changing any endpoint URLs or response formats", "classification": "confirmed"},
+        {"evidence": "run on Python 3.11", "classification": "confirmed"},
+        {"evidence": "keep using our existing PostgreSQL database", "classification": "confirmed"},
+        {"evidence": "must not require any new paid services", "classification": "confirmed"},
+        {"evidence": "Existing unit tests must continue to pass", "classification": "confirmed"}
+      ],
+      "missing": [["deadline", "timeline", "date"], ["deployment", "hosting", "environment", "ci/cd", "pipeline"], ["size", "how many endpoints", "number of endpoints", "scope"]],
+      "contradictions": []
+    }
+  },
+  {
+    "id": "case08",
+    "scenario": "multiple_deliverables",
+    "request": "Deliver the following: a responsive marketing website, an iOS app, an Android app, an admin web dashboard for managing users, and API documentation. The marketing website should be ready first, followed by the mobile apps.",
+    "gold": {
+      "requirements": [
+        {"evidence": "a responsive marketing website", "classification": "confirmed"},
+        {"evidence": "an iOS app", "classification": "confirmed"},
+        {"evidence": "an Android app", "classification": "confirmed"},
+        {"evidence": "an admin web dashboard for managing users", "classification": "confirmed"},
+        {"evidence": "API documentation", "classification": "confirmed"},
+        {"evidence": "The marketing website should be ready first, followed by the mobile apps", "classification": "any"}
+      ],
+      "missing": [["deadline", "date", "timeline"], ["backend", "api", "server"], ["budget"], ["feature", "functionality", "app features"]],
+      "contradictions": []
+    }
+  },
+  {
+    "id": "case09",
+    "scenario": "unclear_responsibilities",
+    "request": "Someone from our side will handle the content and the designs, and the developer should take care of the rest. We will probably use our current hosting but that depends on the IT team. The site needs a blog and a shop.",
+    "gold": {
+      "requirements": [
+        {"evidence": "Someone from our side will handle the content and the designs", "classification": "unclear"},
+        {"evidence": "the developer should take care of the rest", "classification": "unclear"},
+        {"evidence": "We will probably use our current hosting but that depends on the IT team", "classification": "unclear"},
+        {"evidence": "The site needs a blog and a shop", "classification": "confirmed"}
+      ],
+      "missing": [["who", "contact", "point of contact", "owner", "stakeholder"], ["hosting", "provider"], ["payment", "product", "catalog", "shop feature"], ["deadline", "timeline"]],
+      "contradictions": []
+    }
+  },
+  {
+    "id": "case10",
+    "scenario": "explicit_budget",
+    "request": "Build a simple booking website for my yoga studio with online class booking and Stripe payments. My budget is 2,000 USD, fixed, and I can pay 50% upfront. I need it live by 1 February 2027.",
+    "gold": {
+      "requirements": [
+        {"evidence": "booking website for my yoga studio", "classification": "confirmed"},
+        {"evidence": "simple", "classification": "unclear"},
+        {"evidence": "online class booking", "classification": "confirmed"},
+        {"evidence": "Stripe payments", "classification": "confirmed"},
+        {"evidence": "My budget is 2,000 USD, fixed", "classification": "confirmed"},
+        {"evidence": "pay 50% upfront", "classification": "confirmed"},
+        {"evidence": "live by 1 February 2027", "classification": "confirmed"}
+      ],
+      "missing": [["admin", "staff", "instructor", "manage"], ["design", "branding", "logo"], ["hosting", "domain"], ["cancellation", "refund"]],
+      "contradictions": []
+    }
+  },
+  {
+    "id": "case11",
+    "scenario": "security",
+    "request": "Create a patient appointment portal for a clinic. All patient data must be encrypted at rest and in transit, users must authenticate with two-factor authentication, and the system must keep an audit log of every access to patient records. It must also comply with GDPR as we have patients in the EU.",
+    "gold": {
+      "requirements": [
+        {"evidence": "patient appointment portal for a clinic", "classification": "confirmed"},
+        {"evidence": "encrypted at rest and in transit", "classification": "confirmed"},
+        {"evidence": "authenticate with two-factor authentication", "classification": "confirmed"},
+        {"evidence": "keep an audit log of every access to patient records", "classification": "confirmed"},
+        {"evidence": "comply with GDPR", "classification": "confirmed"}
+      ],
+      "missing": [["hosting", "data residency", "region", "location"], ["deadline", "timeline"], ["roles", "doctor", "receptionist", "user roles"], ["notification", "reminder", "sms", "email"]],
+      "contradictions": []
+    }
+  },
+  {
+    "id": "case12",
+    "scenario": "non_functional",
+    "request": "The new reporting tool should be fast, secure and easy to use for non-technical staff. It must handle up to 10,000 rows per report and be available 99.9% of the time. It should also be scalable as we grow.",
+    "gold": {
+      "requirements": [
+        {"evidence": "The new reporting tool", "classification": "confirmed"},
+        {"evidence": "fast, secure and easy to use for non-technical staff", "classification": "unclear"},
+        {"evidence": "handle up to 10,000 rows per report", "classification": "confirmed"},
+        {"evidence": "available 99.9% of the time", "classification": "confirmed"},
+        {"evidence": "scalable as we grow", "classification": "unclear"}
+      ],
+      "missing": [["data source", "data sources", "input"], ["report types", "which reports", "format", "export"], ["deadline", "timeline"], ["platform", "web", "desktop"]],
+      "contradictions": []
+    }
+  },
+  {
+    "id": "case13",
+    "scenario": "very_short",
+    "request": "Build me an app.",
+    "gold": {
+      "requirements": [
+        {"evidence": "Build me an app", "classification": "unclear"}
+      ],
+      "missing": [["purpose", "what the app", "what it should do", "functionality", "features"], ["platform", "ios", "android", "web"], ["deadline", "timeline"], ["budget", "cost"]],
+      "contradictions": []
+    }
+  },
+  {
+    "id": "case14",
+    "scenario": "very_long",
+    "request": "Hi team, we run a chain of six bakeries in Bengaluru and we want to launch an online ordering system. Customers should be able to browse our menu, add items to a cart and pay online using UPI or credit card. We want a modern look and feel that matches our warm brand, and it has to be really easy to use because many of our customers are older people. Each bakery manager must be able to see incoming orders on a tablet and mark them as ready. Orders placed before 2 PM should be available for same-day pickup. We also want a loyalty programme where customers collect points on every order, though we have not decided how the points work yet. The system should send an SMS when an order is ready. Our current website runs on WordPress and we would like to keep it, but the new ordering system should be a completely separate application on its own domain. Actually, it would be nicer if everything lived inside the WordPress site so customers see only one website. We need the first version live before Diwali, which is in about eight weeks, and a more complete version with delivery tracking by the end of the year. The owner, Meera, will approve every design, and our nephew Arjun, who studied computer science, will help with testing. We cannot spend more than about 3 lakh rupees in total. The system must be secure because it handles payments, and it should be fast even on slow mobile networks. Please also make the system scalable because we plan to open more bakeries next year. We do not need an admin panel for the first version but we might want one later.",
+    "gold": {
+      "requirements": [
+        {"evidence": "launch an online ordering system", "classification": "confirmed"},
+        {"evidence": "browse our menu, add items to a cart and pay online using UPI or credit card", "classification": "confirmed"},
+        {"evidence": "a modern look and feel", "classification": "unclear"},
+        {"evidence": "really easy to use", "classification": "unclear"},
+        {"evidence": "see incoming orders on a tablet and mark them as ready", "classification": "confirmed"},
+        {"evidence": "Orders placed before 2 PM should be available for same-day pickup", "classification": "confirmed"},
+        {"evidence": "a loyalty programme where customers collect points on every order", "classification": "confirmed"},
+        {"evidence": "we have not decided how the points work yet", "classification": "unclear"},
+        {"evidence": "send an SMS when an order is ready", "classification": "confirmed"},
+        {"evidence": "a completely separate application on its own domain", "classification": "any"},
+        {"evidence": "everything lived inside the WordPress site", "classification": "any"},
+        {"evidence": "live before Diwali, which is in about eight weeks", "classification": "any"},
+        {"evidence": "a more complete version with delivery tracking by the end of the year", "classification": "any"},
+        {"evidence": "The owner, Meera, will approve every design", "classification": "confirmed"},
+        {"evidence": "our nephew Arjun, who studied computer science, will help with testing", "classification": "confirmed"},
+        {"evidence": "cannot spend more than about 3 lakh rupees in total", "classification": "any"},
+        {"evidence": "must be secure because it handles payments", "classification": "unclear"},
+        {"evidence": "fast even on slow mobile networks", "classification": "unclear"},
+        {"evidence": "make the system scalable", "classification": "unclear"},
+        {"evidence": "do not need an admin panel for the first version", "classification": "any"}
+      ],
+      "missing": [["menu", "catalog", "product data"], ["payment gateway", "payment provider", "payment processor", "upi"], ["sms provider", "sms gateway", "sms service"], ["hosting", "infrastructure", "domain"]],
+      "contradictions": [
+        ["a completely separate application on its own domain", "everything lived inside the WordPress site"]
+      ]
+    }
+  },
+  {
+    "id": "case15",
+    "scenario": "unusual_terminology",
+    "request": "We need a 'dashboard' for our customers, which is basically a report that updates by itself. By 'real-time' we mean updated daily. The dashboard should be static but also interactive. Users should be able to download the dashboard as a spreadsheet.",
+    "gold": {
+      "requirements": [
+        {"evidence": "a 'dashboard' for our customers", "classification": "confirmed"},
+        {"evidence": "basically a report that updates by itself", "classification": "any"},
+        {"evidence": "By 'real-time' we mean updated daily", "classification": "any"},
+        {"evidence": "The dashboard should be static but also interactive", "classification": "any"},
+        {"evidence": "download the dashboard as a spreadsheet", "classification": "confirmed"}
+      ],
+      "missing": [["data source", "data sources", "data"], ["metrics", "kpi", "what the dashboard shows", "content"], ["deadline", "timeline"], ["hosting", "platform"]],
+      "contradictions": [
+        ["The dashboard should be static", "also interactive"]
+      ]
+    }
+  }
+]

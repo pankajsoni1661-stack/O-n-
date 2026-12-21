@@ -1,0 +1,2601 @@
+[
+  {
+    "id": "h01",
+    "metrics": {
+      "req_pred": 6,
+      "req_pred_matched": 6,
+      "req_gold": 8,
+      "req_gold_recalled": 6,
+      "cls_total": 5,
+      "cls_correct": 5,
+      "ev_checked": 11,
+      "ev_valid": 11,
+      "llm_reqs": 6,
+      "unverified": 0,
+      "contra_gold": 0,
+      "contra_gold_recalled": 0,
+      "contra_pred": 1,
+      "contra_pred_matched": 0,
+      "miss_gold": 4,
+      "miss_gold_recalled": 2,
+      "issues_total": 5,
+      "issues_covered": 5,
+      "questions": 6,
+      "high_questions": 2,
+      "unmatched_requirements": [],
+      "unmatched_contradictions": [
+        "C1 (potential): Please build it by next Friday | Customers should pick a date, time and party size, and get a confirmation email. We might add SMS reminders later. It has to be really simple for staff to manage bookings."
+      ]
+    },
+    "result": {
+      "original_request": "We run a restaurant and want an online table reservation system. Customers should pick a date, time and party size, and get a confirmation email. We might add SMS reminders later. It has to be really simple for staff to manage bookings. Please build it by next Friday. We have no budget yet but hope it will be cheap.",
+      "project_overview": "A restaurant needs an online table reservation system that allows customers to pick a date, time, and party size, and receive a confirmation email.",
+      "confirmed_requirements": [
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 65,
+          "evidence_end": 114,
+          "flags": [],
+          "id": "R1",
+          "description": "System must allow customers to pick a date, time and party size",
+          "category": "functional",
+          "classification": "confirmed",
+          "evidence": "Customers should pick a date, time and party size",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 120,
+          "evidence_end": 144,
+          "flags": [],
+          "id": "R2",
+          "description": "System must send a confirmation email after booking",
+          "category": "functional",
+          "classification": "confirmed",
+          "evidence": "get a confirmation email",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 237,
+          "evidence_end": 267,
+          "flags": [],
+          "id": "R5",
+          "description": "Build it by next Friday",
+          "category": "deadline",
+          "classification": "confirmed",
+          "evidence": "Please build it by next Friday",
+          "confidence": "high",
+          "clarification_needed": null
+        }
+      ],
+      "unclear_requirements": [
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 146,
+          "evidence_end": 178,
+          "flags": [],
+          "id": "R3",
+          "description": "System might add SMS reminders later",
+          "category": "functional",
+          "classification": "unclear",
+          "evidence": "We might add SMS reminders later",
+          "confidence": "low",
+          "clarification_needed": "Whether SMS reminders are required for the initial release and which service provider to use."
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 180,
+          "evidence_end": 235,
+          "flags": [],
+          "id": "R4",
+          "description": "System has to be really simple for staff to manage bookings",
+          "category": "non_functional",
+          "classification": "unclear",
+          "evidence": "It has to be really simple for staff to manage bookings",
+          "confidence": "low",
+          "clarification_needed": "Specific usability metrics or workflow requirements for staff management."
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 295,
+          "evidence_end": 316,
+          "flags": [],
+          "id": "R6",
+          "description": "Hope it will be cheap",
+          "category": "budget",
+          "classification": "unclear",
+          "evidence": "hope it will be cheap",
+          "confidence": "low",
+          "clarification_needed": "Exact budget or maximum financial limit for development and running costs."
+        }
+      ],
+      "unverified_requirements": [],
+      "missing_information": [
+        {
+          "id": "M1",
+          "topic": "Target platform / hosting",
+          "why_it_matters": "Needed to know where the system will be deployed (e.g., existing restaurant website, new standalone page).",
+          "category": "technical_constraint",
+          "priority": "HIGH",
+          "priority_reason": "Deployment environment dictates technical architecture and hosting setup.",
+          "related_ids": []
+        },
+        {
+          "id": "M2",
+          "topic": "Restaurant operating hours and table capacity",
+          "why_it_matters": "The reservation system needs to validate available times and party sizes against actual capacity.",
+          "category": "objective",
+          "priority": "HIGH",
+          "priority_reason": "Core business logic depends on opening hours and capacity rules.",
+          "related_ids": [
+            "R1"
+          ]
+        },
+        {
+          "id": "M3",
+          "topic": "Staff authentication and access",
+          "why_it_matters": "Staff need a way to log in and manage bookings securely.",
+          "category": "functional",
+          "priority": "MEDIUM",
+          "priority_reason": "Necessary for staff to interact with the management interface.",
+          "related_ids": [
+            "R4"
+          ]
+        }
+      ],
+      "ambiguities": [
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 146,
+          "evidence_end": 178,
+          "flags": [],
+          "id": "A1",
+          "phrase": "We might add SMS reminders later",
+          "kind": "vague_wording",
+          "why_ambiguous": "Hedging word 'might' leaves it uncertain if the feature is in scope.",
+          "info_needed": "Decide whether SMS reminders are needed for the first release.",
+          "suggested_question": "Do you want SMS reminders included in the initial release, or should we exclude them for now?",
+          "related_ids": [
+            "R3"
+          ]
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 193,
+          "evidence_end": 206,
+          "flags": [],
+          "id": "A2",
+          "phrase": "really simple",
+          "kind": "vague_wording",
+          "why_ambiguous": "'Really simple' is subjective and lacks concrete interface or workflow specifications.",
+          "info_needed": "Specific workflows or features required for the staff management interface.",
+          "suggested_question": "What specific features or views do your staff need in the booking management interface?",
+          "related_ids": [
+            "R4"
+          ]
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 295,
+          "evidence_end": 316,
+          "flags": [],
+          "id": "A3",
+          "phrase": "hope it will be cheap",
+          "kind": "vague_wording",
+          "why_ambiguous": "'Cheap' is subjective and not a defined monetary budget.",
+          "info_needed": "Exact budget range or maximum spending limit.",
+          "suggested_question": "What is your maximum budget for building this reservation system?",
+          "related_ids": [
+            "R6"
+          ]
+        }
+      ],
+      "contradictions": [
+        {
+          "id": "C1",
+          "statements": [
+            {
+              "evidence_valid": true,
+              "evidence_match": "exact",
+              "evidence_start": 237,
+              "evidence_end": 267,
+              "flags": [],
+              "quote": "Please build it by next Friday"
+            },
+            {
+              "evidence_valid": true,
+              "evidence_match": "exact",
+              "evidence_start": 65,
+              "evidence_end": 236,
+              "flags": [],
+              "quote": "Customers should pick a date, time and party size, and get a confirmation email. We might add SMS reminders later. It has to be really simple for staff to manage bookings."
+            }
+          ],
+          "explanation": "Building a full reservation system with date/time selection, email confirmations, and a staff management interface by next Friday is an extremely tight timeframe depending on current infrastructure.",
+          "potential_impact": "Quality or completeness may be compromised to meet the deadline.",
+          "clarification_required": "Confirm if next Friday is a hard deadline and if scope can be reduced to meet it.",
+          "certainty": "potential",
+          "flags": []
+        }
+      ],
+      "risks": [
+        {
+          "id": "K1",
+          "description": "Extremely short deadline (by next Friday) with undefined hosting and business rules.",
+          "priority": "HIGH",
+          "priority_reason": "High risk of project delay or missing requirements due to insufficient time and missing details.",
+          "related_ids": [
+            "R5",
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "id": "K2",
+          "description": "No defined budget combined with a request for cheap delivery.",
+          "priority": "MEDIUM",
+          "priority_reason": "Misalignment on cost expectations can cause dissatisfaction regarding pricing or scope.",
+          "related_ids": [
+            "R6"
+          ]
+        },
+        {
+          "id": "K3",
+          "description": "Potential conflict (C1): Building a full reservation system with date/time selection, email confirmations, and a staff management interface by next Friday is an extremely tight timeframe depending on current infrastructure.",
+          "priority": "MEDIUM",
+          "priority_reason": "The statements may conflict; the client must confirm how they fit together.",
+          "related_ids": [
+            "C1"
+          ]
+        }
+      ],
+      "clarification_questions": [
+        {
+          "id": "Q1",
+          "question": "What are your restaurant opening hours and total table capacity?",
+          "priority": "HIGH",
+          "related_ids": [
+            "M2"
+          ],
+          "reason": "Needed to configure booking time slots and party limits correctly."
+        },
+        {
+          "id": "Q2",
+          "question": "Where should the reservation system be hosted?",
+          "priority": "HIGH",
+          "related_ids": [
+            "M1"
+          ],
+          "reason": "Required to determine the technical environment and integration approach."
+        },
+        {
+          "id": "Q3",
+          "question": "Do you need SMS reminders included for the launch next Friday?",
+          "priority": "MEDIUM",
+          "related_ids": [
+            "R3",
+            "A1"
+          ],
+          "reason": "Clarifies whether SMS integration is part of the initial scope."
+        },
+        {
+          "id": "Q4",
+          "question": "What is your maximum budget for this project?",
+          "priority": "MEDIUM",
+          "related_ids": [
+            "R6",
+            "A3"
+          ],
+          "reason": "Establishes financial constraints to align with expectations."
+        },
+        {
+          "id": "Q5",
+          "question": "What specific features or views do your staff need in the booking management interface?",
+          "priority": "MEDIUM",
+          "related_ids": [
+            "A2",
+            "R4"
+          ],
+          "reason": "Clarifies the vague wording \"really simple\"."
+        },
+        {
+          "id": "Q6",
+          "question": "Confirm if next Friday is a hard deadline and if scope can be reduced to meet it.",
+          "priority": "MEDIUM",
+          "related_ids": [
+            "C1"
+          ],
+          "reason": "Resolves conflicting instructions."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC1",
+          "text": "The reservation form allows a customer to select a date, time, and party size.",
+          "basis": "confirmed",
+          "related_ids": [
+            "R1"
+          ],
+          "approval_status": "supported_by_request"
+        },
+        {
+          "id": "AC2",
+          "text": "The system sends a confirmation email upon completing a reservation.",
+          "basis": "confirmed",
+          "related_ids": [
+            "R2"
+          ],
+          "approval_status": "supported_by_request"
+        },
+        {
+          "id": "AC3",
+          "text": "The system is delivered by next Friday.",
+          "basis": "confirmed",
+          "related_ids": [
+            "R5"
+          ],
+          "approval_status": "supported_by_request"
+        }
+      ],
+      "project_brief": {
+        "overview": "A restaurant needs an online table reservation system that allows customers to pick a date, time, and party size, and receive a confirmation email.",
+        "objectives": [],
+        "confirmed_functional": [
+          {
+            "text": "System must allow customers to pick a date, time and party size",
+            "requirement_ids": [
+              "R1"
+            ],
+            "status": "confirmed"
+          },
+          {
+            "text": "System must send a confirmation email after booking",
+            "requirement_ids": [
+              "R2"
+            ],
+            "status": "confirmed"
+          }
+        ],
+        "confirmed_non_functional": [],
+        "deliverables": [],
+        "technical_constraints": [
+          {
+            "text": "Deadline: Build it by next Friday",
+            "requirement_ids": [
+              "R5"
+            ],
+            "status": "confirmed"
+          }
+        ],
+        "dependencies": [],
+        "unresolved": [
+          {
+            "text": "System might add SMS reminders later (needs clarification: Whether SMS reminders are required for the initial release and which service provider to use.)",
+            "requirement_ids": [
+              "R3"
+            ],
+            "status": "unclear"
+          },
+          {
+            "text": "System has to be really simple for staff to manage bookings (needs clarification: Specific usability metrics or workflow requirements for staff management.)",
+            "requirement_ids": [
+              "R4"
+            ],
+            "status": "unclear"
+          },
+          {
+            "text": "Hope it will be cheap (needs clarification: Exact budget or maximum financial limit for development and running costs.)",
+            "requirement_ids": [
+              "R6"
+            ],
+            "status": "unclear"
+          },
+          {
+            "text": "[HIGH] Target platform / hosting: Needed to know where the system will be deployed (e.g., existing restaurant website, new standalone page).",
+            "requirement_ids": [
+              "M1"
+            ],
+            "status": "missing"
+          },
+          {
+            "text": "[HIGH] Restaurant operating hours and table capacity: The reservation system needs to validate available times and party sizes against actual capacity.",
+            "requirement_ids": [
+              "M2"
+            ],
+            "status": "missing"
+          },
+          {
+            "text": "[MEDIUM] Staff authentication and access: Staff need a way to log in and manage bookings securely.",
+            "requirement_ids": [
+              "M3"
+            ],
+            "status": "missing"
+          }
+        ],
+        "risks_and_ambiguities": [
+          {
+            "text": "[HIGH] Extremely short deadline (by next Friday) with undefined hosting and business rules.",
+            "requirement_ids": [
+              "K1",
+              "R5",
+              "M1",
+              "M2"
+            ],
+            "status": "risk"
+          },
+          {
+            "text": "[MEDIUM] No defined budget combined with a request for cheap delivery.",
+            "requirement_ids": [
+              "K2",
+              "R6"
+            ],
+            "status": "risk"
+          },
+          {
+            "text": "[MEDIUM] Potential conflict (C1): Building a full reservation system with date/time selection, email confirmations, and a staff management interface by next Friday is an extremely tight timeframe depending on current infrastructure.",
+            "requirement_ids": [
+              "K3",
+              "C1"
+            ],
+            "status": "risk"
+          },
+          {
+            "text": "Conflict (potential): \"Please build it by next Friday\" vs. \"Customers should pick a date, time and party size, and get a confirmation email. We might add SMS reminders later. It has to be really simple for staff to manage bookings.\". Building a full reservation system with date/time selection, email confirmations, and a staff management interface by next Friday is an extremely tight timeframe depending on current infrastructure.",
+            "requirement_ids": [
+              "C1"
+            ],
+            "status": "contradiction_potential"
+          },
+          {
+            "text": "\"We might add SMS reminders later\": Hedging word 'might' leaves it uncertain if the feature is in scope.",
+            "requirement_ids": [
+              "A1",
+              "R3"
+            ],
+            "status": "ambiguity"
+          },
+          {
+            "text": "\"really simple\": 'Really simple' is subjective and lacks concrete interface or workflow specifications.",
+            "requirement_ids": [
+              "A2",
+              "R4"
+            ],
+            "status": "ambiguity"
+          },
+          {
+            "text": "\"hope it will be cheap\": 'Cheap' is subjective and not a defined monetary budget.",
+            "requirement_ids": [
+              "A3",
+              "R6"
+            ],
+            "status": "ambiguity"
+          }
+        ],
+        "clarification_questions": [
+          {
+            "text": "[HIGH] What are your restaurant opening hours and total table capacity?",
+            "requirement_ids": [
+              "M2"
+            ],
+            "status": "question"
+          },
+          {
+            "text": "[HIGH] Where should the reservation system be hosted?",
+            "requirement_ids": [
+              "M1"
+            ],
+            "status": "question"
+          },
+          {
+            "text": "[MEDIUM] Do you need SMS reminders included for the launch next Friday?",
+            "requirement_ids": [
+              "R3",
+              "A1"
+            ],
+            "status": "question"
+          },
+          {
+            "text": "[MEDIUM] What is your maximum budget for this project?",
+            "requirement_ids": [
+              "R6",
+              "A3"
+            ],
+            "status": "question"
+          },
+          {
+            "text": "[MEDIUM] What specific features or views do your staff need in the booking management interface?",
+            "requirement_ids": [
+              "A2",
+              "R4"
+            ],
+            "status": "question"
+          },
+          {
+            "text": "[MEDIUM] Confirm if next Friday is a hard deadline and if scope can be reduced to meet it.",
+            "requirement_ids": [
+              "C1"
+            ],
+            "status": "question"
+          }
+        ],
+        "acceptance_criteria": [
+          {
+            "text": "The reservation form allows a customer to select a date, time, and party size.",
+            "requirement_ids": [
+              "R1"
+            ],
+            "status": "supported_by_request"
+          },
+          {
+            "text": "The system sends a confirmation email upon completing a reservation.",
+            "requirement_ids": [
+              "R2"
+            ],
+            "status": "supported_by_request"
+          },
+          {
+            "text": "The system is delivered by next Friday.",
+            "requirement_ids": [
+              "R5"
+            ],
+            "status": "supported_by_request"
+          }
+        ]
+      },
+      "validation": {
+        "evidence_checked": 11,
+        "evidence_valid": 11,
+        "evidence_invalid": 0,
+        "evidence_validity_rate": 1.0,
+        "unsupported_requirement_rate": 0.0,
+        "requirements_demoted": 0,
+        "duplicates_removed": 0,
+        "warnings": [],
+        "note": "Evidence verification only confirms that the quoted text exists in the request. It does not prove that the interpretation is semantically correct."
+      },
+      "metadata": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "mock": false,
+        "request_length": 317
+      }
+    }
+  },
+  {
+    "id": "h02",
+    "metrics": {
+      "req_pred": 7,
+      "req_pred_matched": 7,
+      "req_gold": 5,
+      "req_gold_recalled": 5,
+      "cls_total": 1,
+      "cls_correct": 1,
+      "ev_checked": 10,
+      "ev_valid": 10,
+      "llm_reqs": 6,
+      "unverified": 0,
+      "contra_gold": 2,
+      "contra_gold_recalled": 1,
+      "contra_pred": 1,
+      "contra_pred_matched": 1,
+      "miss_gold": 4,
+      "miss_gold_recalled": 2,
+      "issues_total": 3,
+      "issues_covered": 1,
+      "questions": 3,
+      "high_questions": 2,
+      "unmatched_requirements": [],
+      "unmatched_contradictions": []
+    },
+    "result": {
+      "original_request": "Create a members-only portal for our club where anyone can sign up and browse all content without logging in. The site should have no user accounts at all but every member must have a personal profile page. It should support the Hindi and English languages.",
+      "project_overview": "Create a portal for a club supporting Hindi and English languages, featuring a personal profile page for every member.",
+      "confirmed_requirements": [
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 0,
+          "evidence_end": 41,
+          "flags": [],
+          "id": "R1",
+          "description": "Create a members-only portal for our club",
+          "category": "objective",
+          "classification": "confirmed",
+          "evidence": "Create a members-only portal for our club",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 42,
+          "evidence_end": 66,
+          "flags": [],
+          "id": "R2",
+          "description": "Anyone can sign up",
+          "category": "functional",
+          "classification": "confirmed",
+          "evidence": "where anyone can sign up",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 71,
+          "evidence_end": 108,
+          "flags": [],
+          "id": "R3",
+          "description": "Browse all content without logging in",
+          "category": "functional",
+          "classification": "confirmed",
+          "evidence": "browse all content without logging in",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 110,
+          "evidence_end": 154,
+          "flags": [],
+          "id": "R4",
+          "description": "The site should have no user accounts at all",
+          "category": "technical_constraint",
+          "classification": "confirmed",
+          "evidence": "The site should have no user accounts at all",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 159,
+          "evidence_end": 205,
+          "flags": [],
+          "id": "R5",
+          "description": "Every member must have a personal profile page",
+          "category": "functional",
+          "classification": "confirmed",
+          "evidence": "every member must have a personal profile page",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 207,
+          "evidence_end": 256,
+          "flags": [],
+          "id": "R6",
+          "description": "Support the Hindi and English languages",
+          "category": "non_functional",
+          "classification": "confirmed",
+          "evidence": "It should support the Hindi and English languages",
+          "confidence": "high",
+          "clarification_needed": null
+        }
+      ],
+      "unclear_requirements": [
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 9,
+          "evidence_end": 28,
+          "flags": [
+            "auto_generated_from_ambiguity"
+          ],
+          "id": "R7",
+          "description": "Vague wording needs clarification: \"members-only portal\"",
+          "category": "other",
+          "classification": "unclear",
+          "evidence": "members-only portal",
+          "confidence": "low",
+          "clarification_needed": "Clarification on how membership is enforced or defined if accounts do not exist."
+        }
+      ],
+      "unverified_requirements": [],
+      "missing_information": [
+        {
+          "id": "M2",
+          "topic": "Profile data structure",
+          "why_it_matters": "Without knowing what information is stored on a personal profile page, database design cannot proceed.",
+          "category": "functional",
+          "priority": "HIGH",
+          "priority_reason": "Directly impacts core data models and page layout.",
+          "related_ids": [
+            "R5"
+          ]
+        },
+        {
+          "id": "M1",
+          "topic": "Hosting and infrastructure",
+          "why_it_matters": "Determines deployment environment, scalability, and operational costs.",
+          "category": "technical_constraint",
+          "priority": "MEDIUM",
+          "priority_reason": "Needed before deployment planning, but does not block initial architectural design.",
+          "related_ids": []
+        }
+      ],
+      "ambiguities": [
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 9,
+          "evidence_end": 28,
+          "flags": [],
+          "id": "A1",
+          "phrase": "members-only portal",
+          "kind": "vague_wording",
+          "why_ambiguous": "It is unclear how a portal is 'members-only' if there are no user accounts and anyone can browse content without logging in.",
+          "info_needed": "Clarification on how membership is enforced or defined if accounts do not exist.",
+          "suggested_question": "How is membership enforced if there are no user accounts and anyone can browse without logging in?",
+          "related_ids": [
+            "R1",
+            "R3",
+            "R4",
+            "R7"
+          ]
+        }
+      ],
+      "contradictions": [
+        {
+          "id": "C1",
+          "statements": [
+            {
+              "evidence_valid": true,
+              "evidence_match": "exact",
+              "evidence_start": 9,
+              "evidence_end": 28,
+              "flags": [],
+              "quote": "members-only portal"
+            },
+            {
+              "evidence_valid": true,
+              "evidence_match": "exact",
+              "evidence_start": 131,
+              "evidence_end": 154,
+              "flags": [],
+              "quote": "no user accounts at all"
+            },
+            {
+              "evidence_valid": true,
+              "evidence_match": "exact",
+              "evidence_start": 159,
+              "evidence_end": 205,
+              "flags": [],
+              "quote": "every member must have a personal profile page"
+            }
+          ],
+          "explanation": "The request asks for a 'members-only portal' with 'personal profile pages for every member', yet explicitly states there should be 'no user accounts at all' and 'anyone can sign up and browse all content without logging in'. These requirements contradict each other because personal profiles and membership restriction typically rely on user accounts and authentication.",
+          "potential_impact": "Cannot architect authentication, authorization, or data persistence for profiles without resolving how members are identified.",
+          "clarification_required": "Clarify how members are identified and restricted if there are no user accounts and no login required.",
+          "certainty": "definite",
+          "flags": []
+        }
+      ],
+      "risks": [
+        {
+          "id": "K1",
+          "description": "Conflicting requirements regarding user accounts, authentication, and member profiles will lead to invalid technical design.",
+          "priority": "HIGH",
+          "priority_reason": "Fundamental architecture cannot be established while requirements logically contradict each other.",
+          "related_ids": [
+            "C1",
+            "R4",
+            "R5"
+          ]
+        }
+      ],
+      "clarification_questions": [
+        {
+          "id": "Q1",
+          "question": "How can personal profile pages exist and membership be restricted if there are no user accounts and no login requirement?",
+          "priority": "HIGH",
+          "related_ids": [
+            "R1",
+            "R3",
+            "R4",
+            "R5",
+            "C1"
+          ],
+          "reason": "Resolves the core logical contradiction in the system design."
+        },
+        {
+          "id": "Q2",
+          "question": "What specific information or fields should be displayed on each member's personal profile page?",
+          "priority": "HIGH",
+          "related_ids": [
+            "R5",
+            "M2"
+          ],
+          "reason": "Required to design the database schema and user interface for profile pages. (Priority raised to HIGH: it asks about M2.)"
+        },
+        {
+          "id": "Q3",
+          "question": "How is membership enforced if there are no user accounts and anyone can browse without logging in?",
+          "priority": "MEDIUM",
+          "related_ids": [
+            "A1",
+            "R1",
+            "R3",
+            "R4",
+            "R7"
+          ],
+          "reason": "Clarifies the vague wording \"members-only portal\"."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC1",
+          "text": "The user interface displays content and options in both Hindi and English.",
+          "basis": "confirmed",
+          "related_ids": [
+            "R6"
+          ],
+          "approval_status": "supported_by_request"
+        },
+        {
+          "id": "AC2",
+          "text": "All site content is accessible without requiring a user login.",
+          "basis": "confirmed",
+          "related_ids": [
+            "R3"
+          ],
+          "approval_status": "supported_by_request"
+        }
+      ],
+      "project_brief": {
+        "overview": "Create a portal for a club supporting Hindi and English languages, featuring a personal profile page for every member.",
+        "objectives": [
+          {
+            "text": "Create a members-only portal for our club",
+            "requirement_ids": [
+              "R1"
+            ],
+            "status": "confirmed"
+          }
+        ],
+        "confirmed_functional": [
+          {
+            "text": "Anyone can sign up",
+            "requirement_ids": [
+              "R2"
+            ],
+            "status": "confirmed"
+          },
+          {
+            "text": "Browse all content without logging in",
+            "requirement_ids": [
+              "R3"
+            ],
+            "status": "confirmed"
+          },
+          {
+            "text": "Every member must have a personal profile page",
+            "requirement_ids": [
+              "R5"
+            ],
+            "status": "confirmed"
+          }
+        ],
+        "confirmed_non_functional": [
+          {
+            "text": "Support the Hindi and English languages",
+            "requirement_ids": [
+              "R6"
+            ],
+            "status": "confirmed"
+          }
+        ],
+        "deliverables": [],
+        "technical_constraints": [
+          {
+            "text": "The site should have no user accounts at all",
+            "requirement_ids": [
+              "R4"
+            ],
+            "status": "confirmed"
+          }
+        ],
+        "dependencies": [],
+        "unresolved": [
+          {
+            "text": "Vague wording needs clarification: \"members-only portal\" (needs clarification: Clarification on how membership is enforced or defined if accounts do not exist.)",
+            "requirement_ids": [
+              "R7"
+            ],
+            "status": "unclear"
+          },
+          {
+            "text": "[HIGH] Profile data structure: Without knowing what information is stored on a personal profile page, database design cannot proceed.",
+            "requirement_ids": [
+              "M2"
+            ],
+            "status": "missing"
+          },
+          {
+            "text": "[MEDIUM] Hosting and infrastructure: Determines deployment environment, scalability, and operational costs.",
+            "requirement_ids": [
+              "M1"
+            ],
+            "status": "missing"
+          }
+        ],
+        "risks_and_ambiguities": [
+          {
+            "text": "[HIGH] Conflicting requirements regarding user accounts, authentication, and member profiles will lead to invalid technical design.",
+            "requirement_ids": [
+              "K1",
+              "C1",
+              "R4",
+              "R5"
+            ],
+            "status": "risk"
+          },
+          {
+            "text": "Conflict (definite): \"members-only portal\" vs. \"no user accounts at all\" vs. \"every member must have a personal profile page\". The request asks for a 'members-only portal' with 'personal profile pages for every member', yet explicitly states there should be 'no user accounts at all' and 'anyone can sign up and browse all content without logging in'. These requirements contradict each other because personal profiles and membership restriction typically rely on user accounts and authentication.",
+            "requirement_ids": [
+              "C1"
+            ],
+            "status": "contradiction_definite"
+          },
+          {
+            "text": "\"members-only portal\": It is unclear how a portal is 'members-only' if there are no user accounts and anyone can browse content without logging in.",
+            "requirement_ids": [
+              "A1",
+              "R1",
+              "R3",
+              "R4",
+              "R7"
+            ],
+            "status": "ambiguity"
+          }
+        ],
+        "clarification_questions": [
+          {
+            "text": "[HIGH] How can personal profile pages exist and membership be restricted if there are no user accounts and no login requirement?",
+            "requirement_ids": [
+              "R1",
+              "R3",
+              "R4",
+              "R5",
+              "C1"
+            ],
+            "status": "question"
+          },
+          {
+            "text": "[HIGH] What specific information or fields should be displayed on each member's personal profile page?",
+            "requirement_ids": [
+              "R5",
+              "M2"
+            ],
+            "status": "question"
+          },
+          {
+            "text": "[MEDIUM] How is membership enforced if there are no user accounts and anyone can browse without logging in?",
+            "requirement_ids": [
+              "A1",
+              "R1",
+              "R3",
+              "R4",
+              "R7"
+            ],
+            "status": "question"
+          }
+        ],
+        "acceptance_criteria": [
+          {
+            "text": "The user interface displays content and options in both Hindi and English.",
+            "requirement_ids": [
+              "R6"
+            ],
+            "status": "supported_by_request"
+          },
+          {
+            "text": "All site content is accessible without requiring a user login.",
+            "requirement_ids": [
+              "R3"
+            ],
+            "status": "supported_by_request"
+          }
+        ]
+      },
+      "validation": {
+        "evidence_checked": 10,
+        "evidence_valid": 10,
+        "evidence_invalid": 0,
+        "evidence_validity_rate": 1.0,
+        "unsupported_requirement_rate": 0.0,
+        "requirements_demoted": 0,
+        "duplicates_removed": 0,
+        "warnings": [
+          "Confirmed requirements with no acceptance criterion: R1, R2, R4, R5"
+        ],
+        "note": "Evidence verification only confirms that the quoted text exists in the request. It does not prove that the interpretation is semantically correct."
+      },
+      "metadata": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "mock": false,
+        "request_length": 257
+      }
+    }
+  },
+  {
+    "id": "h03",
+    "metrics": {
+      "req_pred": 7,
+      "req_pred_matched": 7,
+      "req_gold": 6,
+      "req_gold_recalled": 6,
+      "cls_total": 6,
+      "cls_correct": 5,
+      "ev_checked": 8,
+      "ev_valid": 8,
+      "llm_reqs": 7,
+      "unverified": 0,
+      "contra_gold": 0,
+      "contra_gold_recalled": 0,
+      "contra_pred": 0,
+      "contra_pred_matched": 0,
+      "miss_gold": 4,
+      "miss_gold_recalled": 2,
+      "issues_total": 4,
+      "issues_covered": 3,
+      "questions": 3,
+      "high_questions": 2,
+      "unmatched_requirements": [],
+      "unmatched_contradictions": []
+    },
+    "result": {
+      "original_request": "We want a Python script that reads our daily sales CSV files from a shared folder and produces a summary report. The report should include total sales per product and per region. Someone in finance will check the output each morning. If possible, it should also email the report. The script must run on Windows Server 2019 without installing anything extra.",
+      "project_overview": "Development of a Python script to read daily sales CSV files from a shared folder, generate a summary report of total sales per product and per region, run on Windows Server 2019 without external installations, and optionally email the report for finance review.",
+      "confirmed_requirements": [
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 0,
+          "evidence_end": 23,
+          "flags": [],
+          "id": "R1",
+          "description": "The system must be a Python script.",
+          "category": "technical_constraint",
+          "classification": "confirmed",
+          "evidence": "We want a Python script",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 29,
+          "evidence_end": 81,
+          "flags": [],
+          "id": "R2",
+          "description": "The script must read daily sales CSV files from a shared folder.",
+          "category": "functional",
+          "classification": "confirmed",
+          "evidence": "reads our daily sales CSV files from a shared folder",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 86,
+          "evidence_end": 162,
+          "flags": [],
+          "id": "R3",
+          "description": "The script must produce a summary report including total sales per product.",
+          "category": "functional",
+          "classification": "confirmed",
+          "evidence": "produces a summary report. The report should include total sales per product",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 163,
+          "evidence_end": 178,
+          "flags": [],
+          "id": "R4",
+          "description": "The script must produce a summary report including total sales per region.",
+          "category": "functional",
+          "classification": "confirmed",
+          "evidence": "and per region.",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 179,
+          "evidence_end": 233,
+          "flags": [],
+          "id": "R5",
+          "description": "Someone in finance will check the output each morning.",
+          "category": "stakeholder",
+          "classification": "confirmed",
+          "evidence": "Someone in finance will check the output each morning.",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 280,
+          "evidence_end": 357,
+          "flags": [],
+          "id": "R7",
+          "description": "The script must run on Windows Server 2019 without installing anything extra.",
+          "category": "technical_constraint",
+          "classification": "confirmed",
+          "evidence": "The script must run on Windows Server 2019 without installing anything extra.",
+          "confidence": "high",
+          "clarification_needed": null
+        }
+      ],
+      "unclear_requirements": [
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 234,
+          "evidence_end": 279,
+          "flags": [],
+          "id": "R6",
+          "description": "The script should email the report.",
+          "category": "functional",
+          "classification": "unclear",
+          "evidence": "If possible, it should also email the report.",
+          "confidence": "medium",
+          "clarification_needed": "Determine whether emailing the report is a mandatory feature and clarify SMTP configuration details."
+        }
+      ],
+      "unverified_requirements": [],
+      "missing_information": [
+        {
+          "id": "M1",
+          "topic": "Report Output Format",
+          "why_it_matters": "Determines how the report is structured and presented to the finance team (e.g., CSV, Excel, PDF, HTML email).",
+          "category": "deliverable",
+          "priority": "HIGH",
+          "priority_reason": "Without knowing the output format, the report generation logic cannot be implemented.",
+          "related_ids": [
+            "R3",
+            "R4"
+          ]
+        },
+        {
+          "id": "M3",
+          "topic": "CSV File Structure",
+          "why_it_matters": "The script needs to know the column names and data format of the input CSV files to correctly parse sales, product, and region data.",
+          "category": "technical_constraint",
+          "priority": "HIGH",
+          "priority_reason": "Essential for writing the data parsing logic.",
+          "related_ids": [
+            "R2"
+          ]
+        },
+        {
+          "id": "M2",
+          "topic": "Email Configuration",
+          "why_it_matters": "If emailing is required, SMTP server details, recipient addresses, and authentication methods must be provided.",
+          "category": "technical_constraint",
+          "priority": "MEDIUM",
+          "priority_reason": "Needed only if the optional email feature is confirmed.",
+          "related_ids": [
+            "R6"
+          ]
+        }
+      ],
+      "ambiguities": [
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 234,
+          "evidence_end": 245,
+          "flags": [],
+          "id": "A1",
+          "phrase": "If possible",
+          "kind": "vague_wording",
+          "why_ambiguous": "Leaves it unclear whether emailing the report is a strict requirement or a tentative nice-to-have.",
+          "info_needed": "Whether the email feature must be included.",
+          "suggested_question": "Should the feature to email the report be included as mandatory?",
+          "related_ids": [
+            "R6"
+          ]
+        }
+      ],
+      "contradictions": [],
+      "risks": [
+        {
+          "id": "K1",
+          "description": "Constraint to run without installing anything extra on Windows Server 2019 might restrict library choices if built-in modules are insufficient.",
+          "priority": "MEDIUM",
+          "priority_reason": "Restricting the Python environment to zero extra installations may limit the use of standard libraries for reading complex files or sending emails.",
+          "related_ids": [
+            "R1",
+            "R7"
+          ]
+        }
+      ],
+      "clarification_questions": [
+        {
+          "id": "Q1",
+          "question": "What file format should the summary report be generated in?",
+          "priority": "HIGH",
+          "related_ids": [
+            "M1",
+            "R3",
+            "R4"
+          ],
+          "reason": "Determines the deliverable format."
+        },
+        {
+          "id": "Q2",
+          "question": "What is the column structure of the input sales CSV files?",
+          "priority": "HIGH",
+          "related_ids": [
+            "M3",
+            "R2"
+          ],
+          "reason": "Required to parse the CSV data correctly."
+        },
+        {
+          "id": "Q3",
+          "question": "Is the email report feature required, and if so, what are the SMTP settings and recipient addresses?",
+          "priority": "MEDIUM",
+          "related_ids": [
+            "A1",
+            "R6",
+            "M2"
+          ],
+          "reason": "Resolves the unclear optional requirement and gathers necessary configuration."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC1",
+          "text": "The script successfully reads sales CSV files from the specified shared folder.",
+          "basis": "confirmed",
+          "related_ids": [
+            "R2"
+          ],
+          "approval_status": "supported_by_request"
+        },
+        {
+          "id": "AC2",
+          "text": "The script calculates total sales per product.",
+          "basis": "confirmed",
+          "related_ids": [
+            "R3"
+          ],
+          "approval_status": "supported_by_request"
+        },
+        {
+          "id": "AC3",
+          "text": "The script calculates total sales per region.",
+          "basis": "confirmed",
+          "related_ids": [
+            "R4"
+          ],
+          "approval_status": "supported_by_request"
+        },
+        {
+          "id": "AC4",
+          "text": "The script executes successfully on Windows Server 2019 without requiring any external software or library installations.",
+          "basis": "confirmed",
+          "related_ids": [
+            "R7"
+          ],
+          "approval_status": "supported_by_request"
+        }
+      ],
+      "project_brief": {
+        "overview": "Development of a Python script to read daily sales CSV files from a shared folder, generate a summary report of total sales per product and per region, run on Windows Server 2019 without external installations, and optionally email the report for finance review.",
+        "objectives": [],
+        "confirmed_functional": [
+          {
+            "text": "The script must read daily sales CSV files from a shared folder.",
+            "requirement_ids": [
+              "R2"
+            ],
+            "status": "confirmed"
+          },
+          {
+            "text": "The script must produce a summary report including total sales per product.",
+            "requirement_ids": [
+              "R3"
+            ],
+            "status": "confirmed"
+          },
+          {
+            "text": "The script must produce a summary report including total sales per region.",
+            "requirement_ids": [
+              "R4"
+            ],
+            "status": "confirmed"
+          }
+        ],
+        "confirmed_non_functional": [],
+        "deliverables": [],
+        "technical_constraints": [
+          {
+            "text": "The system must be a Python script.",
+            "requirement_ids": [
+              "R1"
+            ],
+            "status": "confirmed"
+          },
+          {
+            "text": "The script must run on Windows Server 2019 without installing anything extra.",
+            "requirement_ids": [
+              "R7"
+            ],
+            "status": "confirmed"
+          }
+        ],
+        "dependencies": [
+          {
+            "text": "Stakeholder: Someone in finance will check the output each morning.",
+            "requirement_ids": [
+              "R5"
+            ],
+            "status": "confirmed"
+          }
+        ],
+        "unresolved": [
+          {
+            "text": "The script should email the report. (needs clarification: Determine whether emailing the report is a mandatory feature and clarify SMTP configuration details.)",
+            "requirement_ids": [
+              "R6"
+            ],
+            "status": "unclear"
+          },
+          {
+            "text": "[HIGH] Report Output Format: Determines how the report is structured and presented to the finance team (e.g., CSV, Excel, PDF, HTML email).",
+            "requirement_ids": [
+              "M1"
+            ],
+            "status": "missing"
+          },
+          {
+            "text": "[HIGH] CSV File Structure: The script needs to know the column names and data format of the input CSV files to correctly parse sales, product, and region data.",
+            "requirement_ids": [
+              "M3"
+            ],
+            "status": "missing"
+          },
+          {
+            "text": "[MEDIUM] Email Configuration: If emailing is required, SMTP server details, recipient addresses, and authentication methods must be provided.",
+            "requirement_ids": [
+              "M2"
+            ],
+            "status": "missing"
+          }
+        ],
+        "risks_and_ambiguities": [
+          {
+            "text": "[MEDIUM] Constraint to run without installing anything extra on Windows Server 2019 might restrict library choices if built-in modules are insufficient.",
+            "requirement_ids": [
+              "K1",
+              "R1",
+              "R7"
+            ],
+            "status": "risk"
+          },
+          {
+            "text": "\"If possible\": Leaves it unclear whether emailing the report is a strict requirement or a tentative nice-to-have.",
+            "requirement_ids": [
+              "A1",
+              "R6"
+            ],
+            "status": "ambiguity"
+          }
+        ],
+        "clarification_questions": [
+          {
+            "text": "[HIGH] What file format should the summary report be generated in?",
+            "requirement_ids": [
+              "M1",
+              "R3",
+              "R4"
+            ],
+            "status": "question"
+          },
+          {
+            "text": "[HIGH] What is the column structure of the input sales CSV files?",
+            "requirement_ids": [
+              "M3",
+              "R2"
+            ],
+            "status": "question"
+          },
+          {
+            "text": "[MEDIUM] Is the email report feature required, and if so, what are the SMTP settings and recipient addresses?",
+            "requirement_ids": [
+              "A1",
+              "R6",
+              "M2"
+            ],
+            "status": "question"
+          }
+        ],
+        "acceptance_criteria": [
+          {
+            "text": "The script successfully reads sales CSV files from the specified shared folder.",
+            "requirement_ids": [
+              "R2"
+            ],
+            "status": "supported_by_request"
+          },
+          {
+            "text": "The script calculates total sales per product.",
+            "requirement_ids": [
+              "R3"
+            ],
+            "status": "supported_by_request"
+          },
+          {
+            "text": "The script calculates total sales per region.",
+            "requirement_ids": [
+              "R4"
+            ],
+            "status": "supported_by_request"
+          },
+          {
+            "text": "The script executes successfully on Windows Server 2019 without requiring any external software or library installations.",
+            "requirement_ids": [
+              "R7"
+            ],
+            "status": "supported_by_request"
+          }
+        ]
+      },
+      "validation": {
+        "evidence_checked": 8,
+        "evidence_valid": 8,
+        "evidence_invalid": 0,
+        "evidence_validity_rate": 1.0,
+        "unsupported_requirement_rate": 0.0,
+        "requirements_demoted": 0,
+        "duplicates_removed": 0,
+        "warnings": [
+          "Confirmed requirements with no acceptance criterion: R1, R5"
+        ],
+        "note": "Evidence verification only confirms that the quoted text exists in the request. It does not prove that the interpretation is semantically correct."
+      },
+      "metadata": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "mock": false,
+        "request_length": 357
+      }
+    }
+  },
+  {
+    "id": "h04",
+    "metrics": {
+      "req_pred": 7,
+      "req_pred_matched": 7,
+      "req_gold": 7,
+      "req_gold_recalled": 7,
+      "cls_total": 7,
+      "cls_correct": 7,
+      "ev_checked": 11,
+      "ev_valid": 11,
+      "llm_reqs": 7,
+      "unverified": 0,
+      "contra_gold": 1,
+      "contra_gold_recalled": 1,
+      "contra_pred": 1,
+      "contra_pred_matched": 1,
+      "miss_gold": 4,
+      "miss_gold_recalled": 1,
+      "issues_total": 4,
+      "issues_covered": 4,
+      "questions": 4,
+      "high_questions": 2,
+      "unmatched_requirements": [],
+      "unmatched_contradictions": []
+    },
+    "result": {
+      "original_request": "Build a personal journaling app. All entries must stay only on the user's device and never be sent to any server. Users must be able to read their entries from any of their devices. The app should look elegant and feel fast. It needs a passcode lock and dark mode.",
+      "project_overview": "The client wants a personal journaling app featuring a passcode lock, dark mode, local-only data storage, and cross-device synchronization.",
+      "confirmed_requirements": [
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 0,
+          "evidence_end": 32,
+          "flags": [],
+          "id": "R1",
+          "description": "Build a personal journaling app.",
+          "category": "objective",
+          "classification": "confirmed",
+          "evidence": "Build a personal journaling app.",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 33,
+          "evidence_end": 113,
+          "flags": [],
+          "id": "R2",
+          "description": "Ensure all entries stay only on the user's device and never be sent to any server.",
+          "category": "technical_constraint",
+          "classification": "confirmed",
+          "evidence": "All entries must stay only on the user's device and never be sent to any server.",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 114,
+          "evidence_end": 181,
+          "flags": [],
+          "id": "R3",
+          "description": "Users must be able to read their entries from any of their devices.",
+          "category": "functional",
+          "classification": "confirmed",
+          "evidence": "Users must be able to read their entries from any of their devices.",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 225,
+          "evidence_end": 249,
+          "flags": [],
+          "id": "R6",
+          "description": "Include a passcode lock.",
+          "category": "functional",
+          "classification": "confirmed",
+          "evidence": "It needs a passcode lock",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 254,
+          "evidence_end": 264,
+          "flags": [],
+          "id": "R7",
+          "description": "Include dark mode.",
+          "category": "functional",
+          "classification": "confirmed",
+          "evidence": "dark mode.",
+          "confidence": "high",
+          "clarification_needed": null
+        }
+      ],
+      "unclear_requirements": [
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 182,
+          "evidence_end": 209,
+          "flags": [],
+          "id": "R4",
+          "description": "The app should look elegant.",
+          "category": "non_functional",
+          "classification": "unclear",
+          "evidence": "The app should look elegant",
+          "confidence": "medium",
+          "clarification_needed": "Elegance is subjective. Specific design guidelines or preferences need to be established."
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 214,
+          "evidence_end": 223,
+          "flags": [],
+          "id": "R5",
+          "description": "The app should feel fast.",
+          "category": "non_functional",
+          "classification": "unclear",
+          "evidence": "feel fast",
+          "confidence": "medium",
+          "clarification_needed": "Speed is subjective. Specific performance benchmarks or load time targets need to be defined."
+        }
+      ],
+      "unverified_requirements": [],
+      "missing_information": [
+        {
+          "id": "M1",
+          "topic": "Target platforms",
+          "why_it_matters": "Determines the technology stack and implementation approach for development.",
+          "category": "technical_constraint",
+          "priority": "HIGH",
+          "priority_reason": "Without knowing which operating systems or devices to support, development cannot begin.",
+          "related_ids": [
+            "R3"
+          ]
+        },
+        {
+          "id": "M2",
+          "topic": "Synchronization mechanism",
+          "why_it_matters": "The requirement states entries must never be sent to any server, yet users must read entries from any device, requiring a peer-to-peer or local sync mechanism.",
+          "category": "technical_constraint",
+          "priority": "HIGH",
+          "priority_reason": "This directly impacts the architecture and solves a major contradiction in requirements.",
+          "related_ids": [
+            "R2",
+            "R3",
+            "C1"
+          ]
+        },
+        {
+          "id": "M3",
+          "topic": "Tech stack",
+          "why_it_matters": "Frameworks and programming languages need to be chosen based on target platforms.",
+          "category": "technical_constraint",
+          "priority": "MEDIUM",
+          "priority_reason": "Important for resource allocation and developer hiring, but can be decided after platforms.",
+          "related_ids": []
+        }
+      ],
+      "ambiguities": [
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 202,
+          "evidence_end": 209,
+          "flags": [],
+          "id": "A1",
+          "phrase": "elegant",
+          "kind": "vague_wording",
+          "why_ambiguous": "Elegance is a subjective design quality with no measurable criteria provided.",
+          "info_needed": "Specific visual style preferences, design references, or UI kits.",
+          "suggested_question": "What specific design style or references do you consider elegant?",
+          "related_ids": [
+            "R4"
+          ]
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 214,
+          "evidence_end": 223,
+          "flags": [],
+          "id": "A2",
+          "phrase": "feel fast",
+          "kind": "vague_wording",
+          "why_ambiguous": "Speed is subjective and lacks concrete performance metrics.",
+          "info_needed": "Maximum acceptable load times or response times.",
+          "suggested_question": "Are there specific performance benchmarks or maximum load times the app should meet?",
+          "related_ids": [
+            "R5"
+          ]
+        }
+      ],
+      "contradictions": [
+        {
+          "id": "C1",
+          "statements": [
+            {
+              "evidence_valid": true,
+              "evidence_match": "exact",
+              "evidence_start": 85,
+              "evidence_end": 113,
+              "flags": [],
+              "quote": "never be sent to any server."
+            },
+            {
+              "evidence_valid": true,
+              "evidence_match": "exact",
+              "evidence_start": 136,
+              "evidence_end": 181,
+              "flags": [],
+              "quote": "read their entries from any of their devices."
+            }
+          ],
+          "explanation": "If data never leaves the user's device and there is no server, cross-device synchronization requires a decentralized or local-only sync method (like peer-to-peer or encrypted local cloud sync), which contradicts a strict 'never sent to any server' policy if traditional cloud syncing is assumed.",
+          "potential_impact": "Will block architectural decisions regarding data synchronization.",
+          "clarification_required": "How should data be synchronized across devices without using a central server?",
+          "certainty": "potential",
+          "flags": []
+        }
+      ],
+      "risks": [
+        {
+          "id": "K1",
+          "description": "Cross-device sync without a server may lead to complex peer-to-peer or local network implementation challenges.",
+          "priority": "HIGH",
+          "priority_reason": "Architectural constraint significantly increases complexity if standard cloud solutions are disallowed.",
+          "related_ids": [
+            "R2",
+            "R3",
+            "C1"
+          ]
+        }
+      ],
+      "clarification_questions": [
+        {
+          "id": "Q1",
+          "question": "Which operating systems and device types should the app support?",
+          "priority": "HIGH",
+          "related_ids": [
+            "M1",
+            "R3"
+          ],
+          "reason": "Needed to determine target platforms and development tools."
+        },
+        {
+          "id": "Q2",
+          "question": "How should data be synchronized across multiple devices without using a central server?",
+          "priority": "HIGH",
+          "related_ids": [
+            "R2",
+            "R3",
+            "C1",
+            "M2"
+          ],
+          "reason": "Resolves a core architectural contradiction between local-only storage and multi-device access."
+        },
+        {
+          "id": "Q4",
+          "question": "Are there specific performance benchmarks or maximum load times the app should meet?",
+          "priority": "MEDIUM",
+          "related_ids": [
+            "A2",
+            "R5"
+          ],
+          "reason": "Clarifies the vague wording \"feel fast\"."
+        },
+        {
+          "id": "Q3",
+          "question": "What visual styles or design references do you consider elegant?",
+          "priority": "LOW",
+          "related_ids": [
+            "R4",
+            "A1"
+          ],
+          "reason": "Clarifies subjective design expectations."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC1",
+          "text": "The app prompts the user for a passcode lock upon opening.",
+          "basis": "confirmed",
+          "related_ids": [
+            "R6"
+          ],
+          "approval_status": "supported_by_request"
+        },
+        {
+          "id": "AC2",
+          "text": "The app switches to a dark color theme when dark mode is enabled.",
+          "basis": "confirmed",
+          "related_ids": [
+            "R7"
+          ],
+          "approval_status": "supported_by_request"
+        }
+      ],
+      "project_brief": {
+        "overview": "The client wants a personal journaling app featuring a passcode lock, dark mode, local-only data storage, and cross-device synchronization.",
+        "objectives": [
+          {
+            "text": "Build a personal journaling app.",
+            "requirement_ids": [
+              "R1"
+            ],
+            "status": "confirmed"
+          }
+        ],
+        "confirmed_functional": [
+          {
+            "text": "Users must be able to read their entries from any of their devices.",
+            "requirement_ids": [
+              "R3"
+            ],
+            "status": "confirmed"
+          },
+          {
+            "text": "Include a passcode lock.",
+            "requirement_ids": [
+              "R6"
+            ],
+            "status": "confirmed"
+          },
+          {
+            "text": "Include dark mode.",
+            "requirement_ids": [
+              "R7"
+            ],
+            "status": "confirmed"
+          }
+        ],
+        "confirmed_non_functional": [],
+        "deliverables": [],
+        "technical_constraints": [
+          {
+            "text": "Ensure all entries stay only on the user's device and never be sent to any server.",
+            "requirement_ids": [
+              "R2"
+            ],
+            "status": "confirmed"
+          }
+        ],
+        "dependencies": [],
+        "unresolved": [
+          {
+            "text": "The app should look elegant. (needs clarification: Elegance is subjective. Specific design guidelines or preferences need to be established.)",
+            "requirement_ids": [
+              "R4"
+            ],
+            "status": "unclear"
+          },
+          {
+            "text": "The app should feel fast. (needs clarification: Speed is subjective. Specific performance benchmarks or load time targets need to be defined.)",
+            "requirement_ids": [
+              "R5"
+            ],
+            "status": "unclear"
+          },
+          {
+            "text": "[HIGH] Target platforms: Determines the technology stack and implementation approach for development.",
+            "requirement_ids": [
+              "M1"
+            ],
+            "status": "missing"
+          },
+          {
+            "text": "[HIGH] Synchronization mechanism: The requirement states entries must never be sent to any server, yet users must read entries from any device, requiring a peer-to-peer or local sync mechanism.",
+            "requirement_ids": [
+              "M2"
+            ],
+            "status": "missing"
+          },
+          {
+            "text": "[MEDIUM] Tech stack: Frameworks and programming languages need to be chosen based on target platforms.",
+            "requirement_ids": [
+              "M3"
+            ],
+            "status": "missing"
+          }
+        ],
+        "risks_and_ambiguities": [
+          {
+            "text": "[HIGH] Cross-device sync without a server may lead to complex peer-to-peer or local network implementation challenges.",
+            "requirement_ids": [
+              "K1",
+              "R2",
+              "R3",
+              "C1"
+            ],
+            "status": "risk"
+          },
+          {
+            "text": "Conflict (potential): \"never be sent to any server.\" vs. \"read their entries from any of their devices.\". If data never leaves the user's device and there is no server, cross-device synchronization requires a decentralized or local-only sync method (like peer-to-peer or encrypted local cloud sync), which contradicts a strict 'never sent to any server' policy if traditional cloud syncing is assumed.",
+            "requirement_ids": [
+              "C1"
+            ],
+            "status": "contradiction_potential"
+          },
+          {
+            "text": "\"elegant\": Elegance is a subjective design quality with no measurable criteria provided.",
+            "requirement_ids": [
+              "A1",
+              "R4"
+            ],
+            "status": "ambiguity"
+          },
+          {
+            "text": "\"feel fast\": Speed is subjective and lacks concrete performance metrics.",
+            "requirement_ids": [
+              "A2",
+              "R5"
+            ],
+            "status": "ambiguity"
+          }
+        ],
+        "clarification_questions": [
+          {
+            "text": "[HIGH] Which operating systems and device types should the app support?",
+            "requirement_ids": [
+              "M1",
+              "R3"
+            ],
+            "status": "question"
+          },
+          {
+            "text": "[HIGH] How should data be synchronized across multiple devices without using a central server?",
+            "requirement_ids": [
+              "R2",
+              "R3",
+              "C1",
+              "M2"
+            ],
+            "status": "question"
+          },
+          {
+            "text": "[MEDIUM] Are there specific performance benchmarks or maximum load times the app should meet?",
+            "requirement_ids": [
+              "A2",
+              "R5"
+            ],
+            "status": "question"
+          },
+          {
+            "text": "[LOW] What visual styles or design references do you consider elegant?",
+            "requirement_ids": [
+              "R4",
+              "A1"
+            ],
+            "status": "question"
+          }
+        ],
+        "acceptance_criteria": [
+          {
+            "text": "The app prompts the user for a passcode lock upon opening.",
+            "requirement_ids": [
+              "R6"
+            ],
+            "status": "supported_by_request"
+          },
+          {
+            "text": "The app switches to a dark color theme when dark mode is enabled.",
+            "requirement_ids": [
+              "R7"
+            ],
+            "status": "supported_by_request"
+          }
+        ]
+      },
+      "validation": {
+        "evidence_checked": 11,
+        "evidence_valid": 11,
+        "evidence_invalid": 0,
+        "evidence_validity_rate": 1.0,
+        "unsupported_requirement_rate": 0.0,
+        "requirements_demoted": 0,
+        "duplicates_removed": 0,
+        "warnings": [
+          "Confirmed requirements with no acceptance criterion: R1, R2, R3"
+        ],
+        "note": "Evidence verification only confirms that the quoted text exists in the request. It does not prove that the interpretation is semantically correct."
+      },
+      "metadata": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "mock": false,
+        "request_length": 264
+      }
+    }
+  },
+  {
+    "id": "h05",
+    "metrics": {
+      "req_pred": 12,
+      "req_pred_matched": 12,
+      "req_gold": 11,
+      "req_gold_recalled": 11,
+      "cls_total": 11,
+      "cls_correct": 11,
+      "ev_checked": 14,
+      "ev_valid": 14,
+      "llm_reqs": 12,
+      "unverified": 0,
+      "contra_gold": 0,
+      "contra_gold_recalled": 0,
+      "contra_pred": 0,
+      "contra_pred_matched": 0,
+      "miss_gold": 4,
+      "miss_gold_recalled": 3,
+      "issues_total": 5,
+      "issues_covered": 4,
+      "questions": 4,
+      "high_questions": 2,
+      "unmatched_requirements": [],
+      "unmatched_contradictions": []
+    },
+    "result": {
+      "original_request": "Our NGO works on rural literacy in Madhya Pradesh and we need a small website to share our programs and accept donations. It should be in Hindi first with English as a second language. Donors should be able to give by UPI and get a tax receipt automatically. We want a gallery of photos from our field work and a page for annual reports as PDF downloads. Our volunteer coordinator, Anita, will send all text and photos. The website should be easy for non-technical people to update. We can pay up to 60,000 rupees and we need it before 1 March 2027. Security of donor details is very important to us.",
+      "project_overview": "An NGO focused on rural literacy needs a bilingual website (Hindi first, English second) featuring program details, a photo gallery, annual report downloads, UPI donation processing with automated tax receipts, and a budget of up to 60,000 rupees with a deadline of 1 March 2027.",
+      "confirmed_requirements": [
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 81,
+          "evidence_end": 99,
+          "flags": [],
+          "id": "R1",
+          "description": "The website must share information about the NGO's programs.",
+          "category": "functional",
+          "classification": "confirmed",
+          "evidence": "share our programs",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 104,
+          "evidence_end": 120,
+          "flags": [],
+          "id": "R2",
+          "description": "The website must accept donations.",
+          "category": "functional",
+          "classification": "confirmed",
+          "evidence": "accept donations",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 135,
+          "evidence_end": 183,
+          "flags": [],
+          "id": "R3",
+          "description": "The website must be in Hindi first with English as a second language.",
+          "category": "non_functional",
+          "classification": "confirmed",
+          "evidence": "in Hindi first with English as a second language",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 210,
+          "evidence_end": 221,
+          "flags": [],
+          "id": "R4",
+          "description": "Donors must be able to give by UPI.",
+          "category": "functional",
+          "classification": "confirmed",
+          "evidence": "give by UPI",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 226,
+          "evidence_end": 257,
+          "flags": [],
+          "id": "R5",
+          "description": "Donors must get a tax receipt automatically.",
+          "category": "functional",
+          "classification": "confirmed",
+          "evidence": "get a tax receipt automatically",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 267,
+          "evidence_end": 306,
+          "flags": [],
+          "id": "R6",
+          "description": "The website must include a gallery of photos from field work.",
+          "category": "functional",
+          "classification": "confirmed",
+          "evidence": "a gallery of photos from our field work",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 311,
+          "evidence_end": 353,
+          "flags": [],
+          "id": "R7",
+          "description": "The website must have a page for annual reports as PDF downloads.",
+          "category": "functional",
+          "classification": "confirmed",
+          "evidence": "a page for annual reports as PDF downloads",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 355,
+          "evidence_end": 419,
+          "flags": [],
+          "id": "R8",
+          "description": "Anita, the volunteer coordinator, will send all text and photos.",
+          "category": "responsibility",
+          "classification": "confirmed",
+          "evidence": "Our volunteer coordinator, Anita, will send all text and photos.",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 490,
+          "evidence_end": 513,
+          "flags": [],
+          "id": "R9",
+          "description": "The budget is up to 60,000 rupees.",
+          "category": "budget",
+          "classification": "confirmed",
+          "evidence": "pay up to 60,000 rupees",
+          "confidence": "high",
+          "clarification_needed": null
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 521,
+          "evidence_end": 548,
+          "flags": [],
+          "id": "R10",
+          "description": "The website is needed before 1 March 2027.",
+          "category": "deadline",
+          "classification": "confirmed",
+          "evidence": "need it before 1 March 2027",
+          "confidence": "high",
+          "clarification_needed": null
+        }
+      ],
+      "unclear_requirements": [
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 442,
+          "evidence_end": 481,
+          "flags": [],
+          "id": "R11",
+          "description": "The website should be easy for non-technical people to update.",
+          "category": "non_functional",
+          "classification": "unclear",
+          "evidence": "easy for non-technical people to update",
+          "confidence": "medium",
+          "clarification_needed": "Requires defining the expected content management interface or workflow for non-technical users."
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 550,
+          "evidence_end": 600,
+          "flags": [],
+          "id": "R12",
+          "description": "Security of donor details is very important.",
+          "category": "non_functional",
+          "classification": "unclear",
+          "evidence": "Security of donor details is very important to us.",
+          "confidence": "medium",
+          "clarification_needed": "Requires specifying exact security compliance standards, data retention, or encryption requirements."
+        }
+      ],
+      "unverified_requirements": [],
+      "missing_information": [
+        {
+          "id": "M1",
+          "topic": "Payment Gateway",
+          "why_it_matters": "Needed to determine integration effort, transaction fees, and supported APIs for UPI payments.",
+          "category": "technical_constraint",
+          "priority": "HIGH",
+          "priority_reason": "Without a chosen payment gateway, automated UPI payments and tax receipt generation cannot be fully architected or estimated.",
+          "related_ids": [
+            "R4",
+            "R5"
+          ]
+        },
+        {
+          "id": "M3",
+          "topic": "Tax Receipt Details",
+          "why_it_matters": "Automated tax receipts require specific legal NGO registration numbers, signature images, and numbering sequences.",
+          "category": "functional",
+          "priority": "HIGH",
+          "priority_reason": "Receipt content and format are legally required for tax compliance in India.",
+          "related_ids": [
+            "R5"
+          ]
+        },
+        {
+          "id": "M2",
+          "topic": "Hosting and Domain",
+          "why_it_matters": "Determines deployment environment, ongoing operational costs, and domain registration responsibilities.",
+          "category": "technical_constraint",
+          "priority": "MEDIUM",
+          "priority_reason": "Affects deployment setup and where the site will live, but does not block initial development.",
+          "related_ids": []
+        }
+      ],
+      "ambiguities": [
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 442,
+          "evidence_end": 481,
+          "flags": [],
+          "id": "A1",
+          "phrase": "easy for non-technical people to update",
+          "kind": "vague_wording",
+          "why_ambiguous": "Does not specify which Content Management System or interface level is expected.",
+          "info_needed": "Preferred CMS or update mechanism (e.g., WordPress, custom admin panel, static site generator with CMS).",
+          "suggested_question": "What kind of content management system or interface would you prefer for updating the website?",
+          "related_ids": [
+            "R11"
+          ]
+        },
+        {
+          "evidence_valid": true,
+          "evidence_match": "exact",
+          "evidence_start": 550,
+          "evidence_end": 599,
+          "flags": [],
+          "id": "A2",
+          "phrase": "Security of donor details is very important to us",
+          "kind": "vague_wording",
+          "why_ambiguous": "States a priority without defining technical security controls or compliance requirements.",
+          "info_needed": "Specific security standards, data storage rules, or compliance policies needed.",
+          "suggested_question": "Are there specific security standards or data privacy regulations you need the donor system to comply with?",
+          "related_ids": [
+            "R12"
+          ]
+        }
+      ],
+      "contradictions": [],
+      "risks": [
+        {
+          "id": "K1",
+          "description": "Automated tax receipt generation might fail or require manual intervention if payment gateway APIs and NGO tax registration details are not aligned.",
+          "priority": "HIGH",
+          "priority_reason": "Automating tax receipts requires valid legal identifiers and integration with a payment processor that supports webhook-based receipt generation. (Priority raised to HIGH: it concerns M1.)",
+          "related_ids": [
+            "R5",
+            "M1",
+            "M3"
+          ]
+        }
+      ],
+      "clarification_questions": [
+        {
+          "id": "Q1",
+          "question": "Which payment gateway would you like to use for processing UPI donations?",
+          "priority": "HIGH",
+          "related_ids": [
+            "R4",
+            "M1"
+          ],
+          "reason": "Needed to implement the donation flow and technical integration."
+        },
+        {
+          "id": "Q2",
+          "question": "What legal registration details and numbering format should be included on the automated tax receipts?",
+          "priority": "HIGH",
+          "related_ids": [
+            "R5",
+            "M3"
+          ],
+          "reason": "Required to generate legally compliant tax receipts."
+        },
+        {
+          "id": "Q3",
+          "question": "What content management system or update interface would best suit your non-technical team?",
+          "priority": "MEDIUM",
+          "related_ids": [
+            "R11",
+            "A1"
+          ],
+          "reason": "Helps select the right technology stack for site administration."
+        },
+        {
+          "id": "Q4",
+          "question": "Are there specific security standards or data privacy regulations you need the donor system to comply with?",
+          "priority": "MEDIUM",
+          "related_ids": [
+            "A2",
+            "R12"
+          ],
+          "reason": "Clarifies the vague wording \"Security of donor details is very important to us\"."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC1",
+          "text": "The website displays content in Hindi as the default language with an option to switch to English.",
+          "basis": "confirmed",
+          "related_ids": [
+            "R3"
+          ],
+          "approval_status": "supported_by_request"
+        },
+        {
+          "id": "AC2",
+          "text": "Donors can initiate and complete a donation via UPI.",
+          "basis": "confirmed",
+          "related_ids": [
+            "R4"
+          ],
+          "approval_status": "supported_by_request"
+        },
+        {
+          "id": "AC3",
+          "text": "Annual reports are accessible as downloadable PDF files on a dedicated page.",
+          "basis": "confirmed",
+          "related_ids": [
+            "R7"
+          ],
+          "approval_status": "supported_by_request"
+        },
+        {
+          "id": "AC4",
+          "text": "The total cost of the project does not exceed 60,000 rupees.",
+          "basis": "confirmed",
+          "related_ids": [
+            "R9"
+          ],
+          "approval_status": "supported_by_request"
+        },
+        {
+          "id": "AC5",
+          "text": "The website is delivered before 1 March 2027.",
+          "basis": "confirmed",
+          "related_ids": [
+            "R10"
+          ],
+          "approval_status": "supported_by_request"
+        }
+      ],
+      "project_brief": {
+        "overview": "An NGO focused on rural literacy needs a bilingual website (Hindi first, English second) featuring program details, a photo gallery, annual report downloads, UPI donation processing with automated tax receipts, and a budget of up to 60,000 rupees with a deadline of 1 March 2027.",
+        "objectives": [],
+        "confirmed_functional": [
+          {
+            "text": "The website must share information about the NGO's programs.",
+            "requirement_ids": [
+              "R1"
+            ],
+            "status": "confirmed"
+          },
+          {
+            "text": "The website must accept donations.",
+            "requirement_ids": [
+              "R2"
+            ],
+            "status": "confirmed"
+          },
+          {
+            "text": "Donors must be able to give by UPI.",
+            "requirement_ids": [
+              "R4"
+            ],
+            "status": "confirmed"
+          },
+          {
+            "text": "Donors must get a tax receipt automatically.",
+            "requirement_ids": [
+              "R5"
+            ],
+            "status": "confirmed"
+          },
+          {
+            "text": "The website must include a gallery of photos from field work.",
+            "requirement_ids": [
+              "R6"
+            ],
+            "status": "confirmed"
+          },
+          {
+            "text": "The website must have a page for annual reports as PDF downloads.",
+            "requirement_ids": [
+              "R7"
+            ],
+            "status": "confirmed"
+          }
+        ],
+        "confirmed_non_functional": [
+          {
+            "text": "The website must be in Hindi first with English as a second language.",
+            "requirement_ids": [
+              "R3"
+            ],
+            "status": "confirmed"
+          }
+        ],
+        "deliverables": [],
+        "technical_constraints": [
+          {
+            "text": "Budget: The budget is up to 60,000 rupees.",
+            "requirement_ids": [
+              "R9"
+            ],
+            "status": "confirmed"
+          },
+          {
+            "text": "Deadline: The website is needed before 1 March 2027.",
+            "requirement_ids": [
+              "R10"
+            ],
+            "status": "confirmed"
+          }
+        ],
+        "dependencies": [
+          {
+            "text": "Responsibility: Anita, the volunteer coordinator, will send all text and photos.",
+            "requirement_ids": [
+              "R8"
+            ],
+            "status": "confirmed"
+          }
+        ],
+        "unresolved": [
+          {
+            "text": "The website should be easy for non-technical people to update. (needs clarification: Requires defining the expected content management interface or workflow for non-technical users.)",
+            "requirement_ids": [
+              "R11"
+            ],
+            "status": "unclear"
+          },
+          {
+            "text": "Security of donor details is very important. (needs clarification: Requires specifying exact security compliance standards, data retention, or encryption requirements.)",
+            "requirement_ids": [
+              "R12"
+            ],
+            "status": "unclear"
+          },
+          {
+            "text": "[HIGH] Payment Gateway: Needed to determine integration effort, transaction fees, and supported APIs for UPI payments.",
+            "requirement_ids": [
+              "M1"
+            ],
+            "status": "missing"
+          },
+          {
+            "text": "[HIGH] Tax Receipt Details: Automated tax receipts require specific legal NGO registration numbers, signature images, and numbering sequences.",
+            "requirement_ids": [
+              "M3"
+            ],
+            "status": "missing"
+          },
+          {
+            "text": "[MEDIUM] Hosting and Domain: Determines deployment environment, ongoing operational costs, and domain registration responsibilities.",
+            "requirement_ids": [
+              "M2"
+            ],
+            "status": "missing"
+          }
+        ],
+        "risks_and_ambiguities": [
+          {
+            "text": "[HIGH] Automated tax receipt generation might fail or require manual intervention if payment gateway APIs and NGO tax registration details are not aligned.",
+            "requirement_ids": [
+              "K1",
+              "R5",
+              "M1",
+              "M3"
+            ],
+            "status": "risk"
+          },
+          {
+            "text": "\"easy for non-technical people to update\": Does not specify which Content Management System or interface level is expected.",
+            "requirement_ids": [
+              "A1",
+              "R11"
+            ],
+            "status": "ambiguity"
+          },
+          {
+            "text": "\"Security of donor details is very important to us\": States a priority without defining technical security controls or compliance requirements.",
+            "requirement_ids": [
+              "A2",
+              "R12"
+            ],
+            "status": "ambiguity"
+          }
+        ],
+        "clarification_questions": [
+          {
+            "text": "[HIGH] Which payment gateway would you like to use for processing UPI donations?",
+            "requirement_ids": [
+              "R4",
+              "M1"
+            ],
+            "status": "question"
+          },
+          {
+            "text": "[HIGH] What legal registration details and numbering format should be included on the automated tax receipts?",
+            "requirement_ids": [
+              "R5",
+              "M3"
+            ],
+            "status": "question"
+          },
+          {
+            "text": "[MEDIUM] What content management system or update interface would best suit your non-technical team?",
+            "requirement_ids": [
+              "R11",
+              "A1"
+            ],
+            "status": "question"
+          },
+          {
+            "text": "[MEDIUM] Are there specific security standards or data privacy regulations you need the donor system to comply with?",
+            "requirement_ids": [
+              "A2",
+              "R12"
+            ],
+            "status": "question"
+          }
+        ],
+        "acceptance_criteria": [
+          {
+            "text": "The website displays content in Hindi as the default language with an option to switch to English.",
+            "requirement_ids": [
+              "R3"
+            ],
+            "status": "supported_by_request"
+          },
+          {
+            "text": "Donors can initiate and complete a donation via UPI.",
+            "requirement_ids": [
+              "R4"
+            ],
+            "status": "supported_by_request"
+          },
+          {
+            "text": "Annual reports are accessible as downloadable PDF files on a dedicated page.",
+            "requirement_ids": [
+              "R7"
+            ],
+            "status": "supported_by_request"
+          },
+          {
+            "text": "The total cost of the project does not exceed 60,000 rupees.",
+            "requirement_ids": [
+              "R9"
+            ],
+            "status": "supported_by_request"
+          },
+          {
+            "text": "The website is delivered before 1 March 2027.",
+            "requirement_ids": [
+              "R10"
+            ],
+            "status": "supported_by_request"
+          }
+        ]
+      },
+      "validation": {
+        "evidence_checked": 14,
+        "evidence_valid": 14,
+        "evidence_invalid": 0,
+        "evidence_validity_rate": 1.0,
+        "unsupported_requirement_rate": 0.0,
+        "requirements_demoted": 0,
+        "duplicates_removed": 0,
+        "warnings": [
+          "Confirmed requirements with no acceptance criterion: R1, R2, R5, R6, R8"
+        ],
+        "note": "Evidence verification only confirms that the quoted text exists in the request. It does not prove that the interpretation is semantically correct."
+      },
+      "metadata": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "mock": false,
+        "request_length": 600
+      }
+    }
+  }
+]

@@ -1,0 +1,1 @@
+# Intentionally empty: its presence makes pytest add the project root to sys.path.

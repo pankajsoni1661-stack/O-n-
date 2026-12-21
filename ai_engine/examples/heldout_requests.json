@@ -1,0 +1,99 @@
+[
+  {
+    "id": "h01",
+    "scenario": "hedged_no_contradiction",
+    "request": "We run a restaurant and want an online table reservation system. Customers should pick a date, time and party size, and get a confirmation email. We might add SMS reminders later. It has to be really simple for staff to manage bookings. Please build it by next Friday. We have no budget yet but hope it will be cheap.",
+    "gold": {
+      "requirements": [
+        {"evidence": "an online table reservation system", "classification": "confirmed"},
+        {"evidence": "pick a date, time and party size", "classification": "confirmed"},
+        {"evidence": "get a confirmation email", "classification": "confirmed"},
+        {"evidence": "We might add SMS reminders later", "classification": "unclear"},
+        {"evidence": "really simple for staff to manage bookings", "classification": "unclear"},
+        {"evidence": "build it by next Friday", "classification": "any"},
+        {"evidence": "We have no budget yet", "classification": "any"},
+        {"evidence": "hope it will be cheap", "classification": "unclear"}
+      ],
+      "missing": [["opening hours", "tables", "capacity", "seating"], ["hosting", "domain", "website", "platform"], ["cancel", "modif", "change booking"], ["email service", "email provider", "email"]],
+      "contradictions": []
+    }
+  },
+  {
+    "id": "h02",
+    "scenario": "logical_contradictions",
+    "request": "Create a members-only portal for our club where anyone can sign up and browse all content without logging in. The site should have no user accounts at all but every member must have a personal profile page. It should support the Hindi and English languages.",
+    "gold": {
+      "requirements": [
+        {"evidence": "members-only portal for our club", "classification": "any"},
+        {"evidence": "anyone can sign up and browse all content without logging in", "classification": "any"},
+        {"evidence": "no user accounts at all", "classification": "any"},
+        {"evidence": "every member must have a personal profile page", "classification": "any"},
+        {"evidence": "support the Hindi and English languages", "classification": "confirmed"}
+      ],
+      "missing": [["content", "type of content"], ["deadline", "timeline"], ["budget", "cost"], ["hosting", "platform", "technology", "tech stack"]],
+      "contradictions": [
+        ["members-only portal", "anyone can sign up and browse all content without logging in"],
+        ["no user accounts at all", "every member must have a personal profile page"]
+      ]
+    }
+  },
+  {
+    "id": "h03",
+    "scenario": "hedging_and_vague_responsibility",
+    "request": "We want a Python script that reads our daily sales CSV files from a shared folder and produces a summary report. The report should include total sales per product and per region. Someone in finance will check the output each morning. If possible, it should also email the report. The script must run on Windows Server 2019 without installing anything extra.",
+    "gold": {
+      "requirements": [
+        {"evidence": "a Python script that reads our daily sales CSV files from a shared folder", "classification": "confirmed"},
+        {"evidence": "produces a summary report", "classification": "confirmed"},
+        {"evidence": "total sales per product and per region", "classification": "confirmed"},
+        {"evidence": "Someone in finance will check the output each morning", "classification": "unclear"},
+        {"evidence": "If possible, it should also email the report", "classification": "unclear"},
+        {"evidence": "run on Windows Server 2019 without installing anything extra", "classification": "confirmed"}
+      ],
+      "missing": [["csv format", "columns", "file format", "schema", "data format"], ["schedule", "trigger", "frequency", "automat"], ["output format", "report format", "pdf", "excel"], ["deadline", "timeline"]],
+      "contradictions": []
+    }
+  },
+  {
+    "id": "h04",
+    "scenario": "privacy_vs_multidevice",
+    "request": "Build a personal journaling app. All entries must stay only on the user's device and never be sent to any server. Users must be able to read their entries from any of their devices. The app should look elegant and feel fast. It needs a passcode lock and dark mode.",
+    "gold": {
+      "requirements": [
+        {"evidence": "personal journaling app", "classification": "confirmed"},
+        {"evidence": "stay only on the user's device and never be sent to any server", "classification": "confirmed"},
+        {"evidence": "read their entries from any of their devices", "classification": "confirmed"},
+        {"evidence": "look elegant", "classification": "unclear"},
+        {"evidence": "feel fast", "classification": "unclear"},
+        {"evidence": "a passcode lock", "classification": "confirmed"},
+        {"evidence": "dark mode", "classification": "confirmed"}
+      ],
+      "missing": [["platform", "ios", "android", "web"], ["backup", "export", "recover"], ["deadline", "timeline"], ["budget", "cost"]],
+      "contradictions": [
+        ["stay only on the user's device and never be sent to any server", "read their entries from any of their devices"]
+      ]
+    }
+  },
+  {
+    "id": "h05",
+    "scenario": "realistic_ngo_website",
+    "request": "Our NGO works on rural literacy in Madhya Pradesh and we need a small website to share our programs and accept donations. It should be in Hindi first with English as a second language. Donors should be able to give by UPI and get a tax receipt automatically. We want a gallery of photos from our field work and a page for annual reports as PDF downloads. Our volunteer coordinator, Anita, will send all text and photos. The website should be easy for non-technical people to update. We can pay up to 60,000 rupees and we need it before 1 March 2027. Security of donor details is very important to us.",
+    "gold": {
+      "requirements": [
+        {"evidence": "a small website to share our programs and accept donations", "classification": "confirmed"},
+        {"evidence": "in Hindi first with English as a second language", "classification": "confirmed"},
+        {"evidence": "give by UPI", "classification": "confirmed"},
+        {"evidence": "get a tax receipt automatically", "classification": "confirmed"},
+        {"evidence": "a gallery of photos from our field work", "classification": "confirmed"},
+        {"evidence": "a page for annual reports as PDF downloads", "classification": "confirmed"},
+        {"evidence": "Our volunteer coordinator, Anita, will send all text and photos", "classification": "confirmed"},
+        {"evidence": "easy for non-technical people to update", "classification": "unclear"},
+        {"evidence": "pay up to 60,000 rupees", "classification": "confirmed"},
+        {"evidence": "before 1 March 2027", "classification": "confirmed"},
+        {"evidence": "Security of donor details is very important to us", "classification": "unclear"}
+      ],
+      "missing": [["payment gateway", "payment provider", "gateway", "payment processor"], ["hosting", "domain"], ["cms", "content management", "admin", "editing"], ["maintenance", "support", "after launch"]],
+      "contradictions": []
+    }
+  }
+]
