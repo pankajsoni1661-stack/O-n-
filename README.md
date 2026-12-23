@@ -4,11 +4,11 @@
 
 \<p align="center">   An AI-powered requirements analysis platform that converts unstructured client requests into clear, evidence-backed project briefs. \</p>
 
-\<p align="center">   ![React]\([https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black](https://img.shields.io/badge/React-19-61DAFB?logo=react\&logoColor=black))   ![FastAPI]\([https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi))   ![Python]\([https://img.shields.io/badge/Python-3.11+-3776AB?logo=python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python))   ![Gemini]\([https://img.shields.io/badge/AI-Google%20Gemini-4285F4?logo=google](https://img.shields.io/badge/AI-Google%20Gemini-4285F4?logo=google)) \</p>
+\<p align="center">   \<img src="[https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61DAFB?logo=react&logoColor=black](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61DAFB?logo=react\&logoColor=black)" alt="React and Vite" />   \<img src="[https://img.shields.io/badge/Backend-FastAPI-009688?logo=fastapi&logoColor=white](https://img.shields.io/badge/Backend-FastAPI-009688?logo=fastapi\&logoColor=white)" alt="FastAPI" />   \<img src="[https://img.shields.io/badge/Language-Python-3776AB?logo=python&logoColor=white](https://img.shields.io/badge/Language-Python-3776AB?logo=python\&logoColor=white)" alt="Python" />   \<img src="[https://img.shields.io/badge/AI-Google%20Gemini-4285F4?logo=google&logoColor=white](https://img.shields.io/badge/AI-Google%20Gemini-4285F4?logo=google\&logoColor=white)" alt="Google Gemini" /> \</p>
 
 ---
 
-## ✨ What is BriefReady?
+## ✨ Overview
 
 Client requirements are often incomplete, ambiguous and scattered across informal conversations.
 
@@ -20,17 +20,17 @@ Client requirements are often incomplete, ambiguous and scattered across informa
 - Client clarification questions.
 - Deliverables and acceptance criteria.
 
-**Our core principle:** AI should clarify requirements, not silently invent them.
+> **Our principle:** AI should clarify requirements, not silently invent them.
 
-## 🏗️ System Architecture
+## 🏗️ Architecture
 
 ```mermaid
 flowchart TD
-    A["👤 User"] --> B["React + Vite Frontend"]
+    A["User"] --> B["React + Vite Frontend"]
     B -->|"POST /api/v1/briefs/analyze"| C["FastAPI Backend"]
     C --> D["BriefReady AI Engine"]
-    D --> E["Gemini API"]
-    E --> F["Structured AI Extraction"]
+    D --> E["Google Gemini API"]
+    E --> F["Structured Extraction"]
     F --> G["Evidence Verification"]
     G --> H["Deterministic Analysis"]
     H --> I["Risk & Contradiction Analysis"]
@@ -39,21 +39,21 @@ flowchart TD
     K --> B
 ```
 
-### How the AI Engine Works
+## 🧠 AI Processing Pipeline
 
 BriefReady combines LLM-based extraction with deterministic Python processing.
 
-| Stage            | Responsibility                                         |
-| ---------------- | ------------------------------------------------------ |
-| Extraction       | Extract requirements using Gemini                      |
-| Validation       | Verify extracted evidence against the original request |
-| Analysis         | Detect vague wording and missing information           |
-| Risk Analysis    | Identify contradictions and prioritize risks           |
-| Brief Generation | Assemble the structured project brief                  |
+| Stage               | Responsibility                                         |
+| ------------------- | ------------------------------------------------------ |
+| Extraction          | Extract project requirements using Gemini              |
+| Evidence Validation | Verify extracted evidence against the original request |
+| Analysis            | Detect vague wording and missing information           |
+| Risk Analysis       | Identify contradictions and prioritize risks           |
+| Brief Generation    | Generate a structured project brief                    |
 
-**Key feature:** Unsupported requirements are separated from verified requirements rather than being silently treated as confirmed facts.
+**Key feature:** Unsupported requirements are separated from verified requirements instead of being silently treated as confirmed facts.
 
-## ⚙️ Tech Stack
+## ⚙️ Technology Stack
 
 | Layer       | Technology                |
 | ----------- | ------------------------- |
@@ -104,7 +104,7 @@ GEMINI_MODEL=your_model_name
 python -m venv backend/venv
 ```
 
-Activate on Windows:
+Activate on Windows PowerShell:
 
 ```powershell
 .\backend\venv\Scripts\Activate.ps1
@@ -117,18 +117,18 @@ pip install -r backend/requirements.txt
 pip install -r ai_engine/requirements.txt
 ```
 
-### 4. Run the backend
+### 4. Start the backend
 
-```bash
+```powershell
 cd backend
 python -m uvicorn app.main:app --reload
 ```
 
-API documentation: `http://127.0.0.1:8000/docs`
+API documentation: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
-### 5. Run the frontend
+### 5. Start the frontend
 
-In another terminal:
+Open another terminal:
 
 ```bash
 cd frontend
@@ -141,13 +141,13 @@ Create `frontend/.env`:
 VITE_API_BASE_URL=http://127.0.0.1:8000/api/v1/briefs
 ```
 
-Start the application:
+Run:
 
 ```bash
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Open [http://localhost:5173](http://localhost:5173).
 
 ## 🔌 API
 
@@ -155,7 +155,7 @@ Open `http://localhost:5173`.
 
 `POST /api/v1/briefs/analyze`
 
-Request:
+Example request:
 
 ```json
 {
@@ -178,16 +178,16 @@ python -m pytest tests -v
 
 ## ☁️ Deployment
 
-The application requires two separately deployed services:
+The application can be deployed as two separate services:
 
 - **Frontend:** Vercel or another static hosting provider.
 - **Backend:** Render or another Python-compatible hosting provider.
 
-Set the production `VITE_API_BASE_URL` to the deployed backend endpoint and configure backend CORS to allow the deployed frontend origin.
+Configure the production frontend API URL and allow its origin in backend CORS settings.
 
-Keep the Gemini API key exclusively in the backend's environment variables.
+Keep Gemini API credentials exclusively in backend environment variables.
 
-*Public deployment URLs and production configuration must be added after deployment.*
+*Public deployment URLs will be added after deployment.*
 
 ## 🔮 Future Scope
 
@@ -200,5 +200,9 @@ Keep the Gemini API key exclusively in the backend's environment variables.
 ---
 
 \<p align="center">
-&#x20; \*\*BriefReady — From vague requirements to actionable project clarity.\*\*
+&#x20; \<strong>BriefReady — From vague requirements to actionable project clarity.\</strong>
+\</p>
+
+\<p align="center">
+&#x20; Built with React, FastAPI, Python and Google Gemini.
 \</p>
