@@ -1,0 +1,1285 @@
+[
+  {
+    "original_request": "Create a mobile app for our gym members to book classes and pay for memberships. It should have a class schedule, booking and cancellation, and push notifications for reminders. We want it on both iOS and Android.",
+    "project_overview": "Development of a mobile application for iOS and Android enabling gym members to view class schedules, book and cancel classes, and pay for memberships with push notification reminders.",
+    "confirmed_requirements": [
+      {
+        "evidence_valid": true,
+        "evidence_match": "exact",
+        "evidence_start": 0,
+        "evidence_end": 39,
+        "flags": [],
+        "id": "R1",
+        "description": "Create a mobile app for gym members",
+        "category": "functional",
+        "classification": "confirmed",
+        "evidence": "Create a mobile app for our gym members",
+        "confidence": "high",
+        "clarification_needed": null
+      },
+      {
+        "evidence_valid": true,
+        "evidence_match": "exact",
+        "evidence_start": 40,
+        "evidence_end": 55,
+        "flags": [],
+        "id": "R2",
+        "description": "Members can book classes",
+        "category": "functional",
+        "classification": "confirmed",
+        "evidence": "to book classes",
+        "confidence": "high",
+        "clarification_needed": null
+      },
+      {
+        "evidence_valid": true,
+        "evidence_match": "exact",
+        "evidence_start": 60,
+        "evidence_end": 79,
+        "flags": [],
+        "id": "R3",
+        "description": "Members can pay for memberships",
+        "category": "functional",
+        "classification": "confirmed",
+        "evidence": "pay for memberships",
+        "confidence": "high",
+        "clarification_needed": null
+      },
+      {
+        "evidence_valid": true,
+        "evidence_match": "exact",
+        "evidence_start": 96,
+        "evidence_end": 112,
+        "flags": [],
+        "id": "R4",
+        "description": "Include a class schedule",
+        "category": "functional",
+        "classification": "confirmed",
+        "evidence": "a class schedule",
+        "confidence": "high",
+        "clarification_needed": null
+      },
+      {
+        "evidence_valid": true,
+        "evidence_match": "exact",
+        "evidence_start": 114,
+        "evidence_end": 138,
+        "flags": [],
+        "id": "R5",
+        "description": "Include class booking and cancellation",
+        "category": "functional",
+        "classification": "confirmed",
+        "evidence": "booking and cancellation",
+        "confidence": "high",
+        "clarification_needed": null
+      },
+      {
+        "evidence_valid": true,
+        "evidence_match": "exact",
+        "evidence_start": 144,
+        "evidence_end": 176,
+        "flags": [],
+        "id": "R6",
+        "description": "Include push notifications for reminders",
+        "category": "functional",
+        "classification": "confirmed",
+        "evidence": "push notifications for reminders",
+        "confidence": "high",
+        "clarification_needed": null
+      },
+      {
+        "evidence_valid": true,
+        "evidence_match": "exact",
+        "evidence_start": 178,
+        "evidence_end": 212,
+        "flags": [],
+        "id": "R7",
+        "description": "App must be available on both iOS and Android",
+        "category": "technical_constraint",
+        "classification": "confirmed",
+        "evidence": "We want it on both iOS and Android",
+        "confidence": "high",
+        "clarification_needed": null
+      }
+    ],
+    "unclear_requirements": [],
+    "unverified_requirements": [],
+    "missing_information": [
+      {
+        "id": "M1",
+        "topic": "Payment Gateway",
+        "why_it_matters": "Necessary to integrate the correct payment provider and comply with financial security standards.",
+        "category": "technical_constraint",
+        "priority": "HIGH",
+        "priority_reason": "Payment integration is essential for core functionality and impacts architecture and security compliance.",
+        "related_ids": [
+          "R3"
+        ]
+      },
+      {
+        "id": "M2",
+        "topic": "Gym Management System Integration",
+        "why_it_matters": "The app needs to know where to pull class schedules and sync bookings, whether via an existing API or a new backend.",
+        "category": "dependency",
+        "priority": "HIGH",
+        "priority_reason": "Determines whether a new backend needs to be built from scratch or integrated with existing software.",
+        "related_ids": [
+          "R2",
+          "R4",
+          "R5"
+        ]
+      },
+      {
+        "id": "M3",
+        "topic": "Project Budget",
+        "why_it_matters": "Knowing the financial constraints helps scope the technical approach and resource allocation.",
+        "category": "budget",
+        "priority": "MEDIUM",
+        "priority_reason": "Affects project planning but does not immediately block the technical architecture design.",
+        "related_ids": []
+      },
+      {
+        "id": "M4",
+        "topic": "Target Deadline",
+        "why_it_matters": "A deadline helps determine if a phased rollout (MVP) is necessary.",
+        "category": "deadline",
+        "priority": "MEDIUM",
+        "priority_reason": "Important for milestone planning and resource scheduling.",
+        "related_ids": []
+      }
+    ],
+    "ambiguities": [],
+    "contradictions": [],
+    "risks": [
+      {
+        "id": "K1",
+        "description": "Payment processing requirements are unspecified, which could lead to rework if specific regional gateways or compliance standards (e.g., PCI-DSS) are required.",
+        "priority": "HIGH",
+        "priority_reason": "Changing payment providers late in development requires significant backend and frontend refactoring.",
+        "related_ids": [
+          "R3",
+          "M1"
+        ]
+      },
+      {
+        "id": "K2",
+        "description": "Lack of integration details with existing gym software could lead to data synchronization issues between the app and the gym's database.",
+        "priority": "HIGH",
+        "priority_reason": "Core features like bookings and schedules depend entirely on data source availability.",
+        "related_ids": [
+          "R2",
+          "R4",
+          "R5",
+          "M2"
+        ]
+      }
+    ],
+    "clarification_questions": [
+      {
+        "id": "Q1",
+        "question": "Which payment gateway or provider should be used for processing membership payments?",
+        "priority": "HIGH",
+        "related_ids": [
+          "R3",
+          "M1"
+        ],
+        "reason": "Required to implement the correct SDKs and security measures for transactions."
+      },
+      {
+        "id": "Q2",
+        "question": "Does the gym currently use any management software or database that the mobile app needs to integrate with?",
+        "priority": "HIGH",
+        "related_ids": [
+          "R2",
+          "R4",
+          "R5",
+          "M2"
+        ],
+        "reason": "Determines whether an existing API is available or if a new backend system must be built."
+      },
+      {
+        "id": "Q3",
+        "question": "What is your target launch timeline for the mobile app?",
+        "priority": "MEDIUM",
+        "related_ids": [
+          "M4"
+        ],
+        "reason": "Helps in planning milestones and deciding on MVP scope."
+      },
+      {
+        "id": "Q4",
+        "question": "Do you have a defined budget range for this project?",
+        "priority": "MEDIUM",
+        "related_ids": [
+          "M3"
+        ],
+        "reason": "Assists in scope management and resource planning."
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "id": "AC1",
+        "text": "The application runs successfully on both iOS and Android devices.",
+        "basis": "confirmed",
+        "related_ids": [
+          "R7"
+        ],
+        "approval_status": "supported_by_request"
+      },
+      {
+        "id": "AC2",
+        "text": "Gym members can view the list of available classes in a schedule view.",
+        "basis": "confirmed",
+        "related_ids": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "approval_status": "supported_by_request"
+      },
+      {
+        "id": "AC3",
+        "text": "Gym members can book and cancel class reservations within the app.",
+        "basis": "confirmed",
+        "related_ids": [
+          "R2",
+          "R5"
+        ],
+        "approval_status": "supported_by_request"
+      },
+      {
+        "id": "AC4",
+        "text": "The app sends push notification reminders to users for their booked classes.",
+        "basis": "confirmed",
+        "related_ids": [
+          "R6"
+        ],
+        "approval_status": "supported_by_request"
+      },
+      {
+        "id": "AC5",
+        "text": "Members can complete payment for memberships within the mobile app.",
+        "basis": "confirmed",
+        "related_ids": [
+          "R3"
+        ],
+        "approval_status": "supported_by_request"
+      }
+    ],
+    "project_brief": {
+      "overview": "Development of a mobile application for iOS and Android enabling gym members to view class schedules, book and cancel classes, and pay for memberships with push notification reminders.",
+      "objectives": [],
+      "confirmed_functional": [
+        {
+          "text": "Create a mobile app for gym members",
+          "requirement_ids": [
+            "R1"
+          ],
+          "status": "confirmed"
+        },
+        {
+          "text": "Members can book classes",
+          "requirement_ids": [
+            "R2"
+          ],
+          "status": "confirmed"
+        },
+        {
+          "text": "Members can pay for memberships",
+          "requirement_ids": [
+            "R3"
+          ],
+          "status": "confirmed"
+        },
+        {
+          "text": "Include a class schedule",
+          "requirement_ids": [
+            "R4"
+          ],
+          "status": "confirmed"
+        },
+        {
+          "text": "Include class booking and cancellation",
+          "requirement_ids": [
+            "R5"
+          ],
+          "status": "confirmed"
+        },
+        {
+          "text": "Include push notifications for reminders",
+          "requirement_ids": [
+            "R6"
+          ],
+          "status": "confirmed"
+        }
+      ],
+      "confirmed_non_functional": [],
+      "deliverables": [],
+      "technical_constraints": [
+        {
+          "text": "App must be available on both iOS and Android",
+          "requirement_ids": [
+            "R7"
+          ],
+          "status": "confirmed"
+        }
+      ],
+      "dependencies": [],
+      "unresolved": [
+        {
+          "text": "[HIGH] Payment Gateway: Necessary to integrate the correct payment provider and comply with financial security standards.",
+          "requirement_ids": [
+            "M1"
+          ],
+          "status": "missing"
+        },
+        {
+          "text": "[HIGH] Gym Management System Integration: The app needs to know where to pull class schedules and sync bookings, whether via an existing API or a new backend.",
+          "requirement_ids": [
+            "M2"
+          ],
+          "status": "missing"
+        },
+        {
+          "text": "[MEDIUM] Project Budget: Knowing the financial constraints helps scope the technical approach and resource allocation.",
+          "requirement_ids": [
+            "M3"
+          ],
+          "status": "missing"
+        },
+        {
+          "text": "[MEDIUM] Target Deadline: A deadline helps determine if a phased rollout (MVP) is necessary.",
+          "requirement_ids": [
+            "M4"
+          ],
+          "status": "missing"
+        }
+      ],
+      "risks_and_ambiguities": [
+        {
+          "text": "[HIGH] Payment processing requirements are unspecified, which could lead to rework if specific regional gateways or compliance standards (e.g., PCI-DSS) are required.",
+          "requirement_ids": [
+            "K1",
+            "R3",
+            "M1"
+          ],
+          "status": "risk"
+        },
+        {
+          "text": "[HIGH] Lack of integration details with existing gym software could lead to data synchronization issues between the app and the gym's database.",
+          "requirement_ids": [
+            "K2",
+            "R2",
+            "R4",
+            "R5",
+            "M2"
+          ],
+          "status": "risk"
+        }
+      ],
+      "clarification_questions": [
+        {
+          "text": "[HIGH] Which payment gateway or provider should be used for processing membership payments?",
+          "requirement_ids": [
+            "R3",
+            "M1"
+          ],
+          "status": "question"
+        },
+        {
+          "text": "[HIGH] Does the gym currently use any management software or database that the mobile app needs to integrate with?",
+          "requirement_ids": [
+            "R2",
+            "R4",
+            "R5",
+            "M2"
+          ],
+          "status": "question"
+        },
+        {
+          "text": "[MEDIUM] What is your target launch timeline for the mobile app?",
+          "requirement_ids": [
+            "M4"
+          ],
+          "status": "question"
+        },
+        {
+          "text": "[MEDIUM] Do you have a defined budget range for this project?",
+          "requirement_ids": [
+            "M3"
+          ],
+          "status": "question"
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "text": "The application runs successfully on both iOS and Android devices.",
+          "requirement_ids": [
+            "R7"
+          ],
+          "status": "supported_by_request"
+        },
+        {
+          "text": "Gym members can view the list of available classes in a schedule view.",
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R4"
+          ],
+          "status": "supported_by_request"
+        },
+        {
+          "text": "Gym members can book and cancel class reservations within the app.",
+          "requirement_ids": [
+            "R2",
+            "R5"
+          ],
+          "status": "supported_by_request"
+        },
+        {
+          "text": "The app sends push notification reminders to users for their booked classes.",
+          "requirement_ids": [
+            "R6"
+          ],
+          "status": "supported_by_request"
+        },
+        {
+          "text": "Members can complete payment for memberships within the mobile app.",
+          "requirement_ids": [
+            "R3"
+          ],
+          "status": "supported_by_request"
+        }
+      ]
+    },
+    "validation": {
+      "evidence_checked": 7,
+      "evidence_valid": 7,
+      "evidence_invalid": 0,
+      "evidence_validity_rate": 1.0,
+      "unsupported_requirement_rate": 0.0,
+      "requirements_demoted": 0,
+      "duplicates_removed": 0,
+      "warnings": [],
+      "note": "Evidence verification only confirms that the quoted text exists in the request. It does not prove that the interpretation is semantically correct."
+    },
+    "metadata": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "mock": false,
+      "request_length": 213
+    }
+  },
+  {
+    "original_request": "We need a landing page for our new product launch built quickly, ideally before the end of next quarter or whenever you can manage. It needs a contact form and an email signup box.",
+    "project_overview": "The client needs a landing page for a new product launch featuring a contact form and an email signup box.",
+    "confirmed_requirements": [
+      {
+        "evidence_valid": true,
+        "evidence_match": "exact",
+        "evidence_start": 0,
+        "evidence_end": 49,
+        "flags": [],
+        "id": "R1",
+        "description": "Build a landing page for a new product launch",
+        "category": "deliverable",
+        "classification": "confirmed",
+        "evidence": "We need a landing page for our new product launch",
+        "confidence": "high",
+        "clarification_needed": null
+      },
+      {
+        "evidence_valid": true,
+        "evidence_match": "exact",
+        "evidence_start": 132,
+        "evidence_end": 155,
+        "flags": [],
+        "id": "R2",
+        "description": "Include a contact form",
+        "category": "functional",
+        "classification": "confirmed",
+        "evidence": "It needs a contact form",
+        "confidence": "high",
+        "clarification_needed": null
+      },
+      {
+        "evidence_valid": true,
+        "evidence_match": "exact",
+        "evidence_start": 160,
+        "evidence_end": 179,
+        "flags": [],
+        "id": "R3",
+        "description": "Include an email signup box",
+        "category": "functional",
+        "classification": "confirmed",
+        "evidence": "an email signup box",
+        "confidence": "high",
+        "clarification_needed": null
+      }
+    ],
+    "unclear_requirements": [
+      {
+        "evidence_valid": true,
+        "evidence_match": "exact",
+        "evidence_start": 50,
+        "evidence_end": 63,
+        "flags": [],
+        "id": "R4",
+        "description": "Build the landing page quickly",
+        "category": "deadline",
+        "classification": "unclear",
+        "evidence": "built quickly",
+        "confidence": "low",
+        "clarification_needed": "The term 'quickly' is subjective and lacks a specific timeframe."
+      },
+      {
+        "evidence_valid": true,
+        "evidence_match": "exact",
+        "evidence_start": 65,
+        "evidence_end": 130,
+        "flags": [],
+        "id": "R5",
+        "description": "Launch ideally before the end of next quarter or whenever you can manage",
+        "category": "deadline",
+        "classification": "unclear",
+        "evidence": "ideally before the end of next quarter or whenever you can manage",
+        "confidence": "low",
+        "clarification_needed": "The timeline uses hedging terms and is not a firm commitment."
+      }
+    ],
+    "unverified_requirements": [],
+    "missing_information": [
+      {
+        "id": "M1",
+        "topic": "Email service integration",
+        "why_it_matters": "Needed to know where submitted email addresses should be stored or sent.",
+        "category": "technical_constraint",
+        "priority": "HIGH",
+        "priority_reason": "Essential for making the email signup box functional.",
+        "related_ids": [
+          "R3"
+        ]
+      },
+      {
+        "id": "M2",
+        "topic": "Contact form destination",
+        "why_it_matters": "Needed to know where contact form messages should be delivered.",
+        "category": "technical_constraint",
+        "priority": "HIGH",
+        "priority_reason": "Essential for ensuring user inquiries reach the client.",
+        "related_ids": [
+          "R2"
+        ]
+      },
+      {
+        "id": "M3",
+        "topic": "Hosting and domain",
+        "why_it_matters": "Needed to deploy and publish the landing page online.",
+        "category": "technical_constraint",
+        "priority": "MEDIUM",
+        "priority_reason": "Required for launch, but can be configured near the end of the project.",
+        "related_ids": [
+          "R1"
+        ]
+      }
+    ],
+    "ambiguities": [
+      {
+        "evidence_valid": true,
+        "evidence_match": "exact",
+        "evidence_start": 50,
+        "evidence_end": 63,
+        "flags": [],
+        "id": "A1",
+        "phrase": "built quickly",
+        "kind": "vague_wording",
+        "why_ambiguous": "'Quickly' is subjective.",
+        "info_needed": "A concrete target delivery date.",
+        "suggested_question": "What is your target delivery date?",
+        "related_ids": [
+          "R4"
+        ]
+      },
+      {
+        "evidence_valid": true,
+        "evidence_match": "exact",
+        "evidence_start": 65,
+        "evidence_end": 130,
+        "flags": [],
+        "id": "A2",
+        "phrase": "ideally before the end of next quarter or whenever you can manage",
+        "kind": "vague_wording",
+        "why_ambiguous": "Hedging terms make the deadline non-committal.",
+        "info_needed": "Whether there is a firm deadline.",
+        "suggested_question": "Is there a firm deadline for the launch?",
+        "related_ids": [
+          "R5"
+        ]
+      }
+    ],
+    "contradictions": [],
+    "risks": [
+      {
+        "id": "K1",
+        "description": "Implementing the contact form and email signup without knowing their integration endpoints may lead to rework.",
+        "priority": "HIGH",
+        "priority_reason": "Retrofitting integrations after building the UI takes extra effort. (Priority raised to HIGH: it concerns M1.)",
+        "related_ids": [
+          "R2",
+          "R3",
+          "M1",
+          "M2"
+        ]
+      }
+    ],
+    "clarification_questions": [
+      {
+        "id": "Q1",
+        "question": "What is your target delivery date?",
+        "priority": "HIGH",
+        "related_ids": [
+          "R4",
+          "A1"
+        ],
+        "reason": "Clarifies the subjective timeline expectation."
+      },
+      {
+        "id": "Q2",
+        "question": "Which email service provider should the signup box connect to?",
+        "priority": "HIGH",
+        "related_ids": [
+          "R3",
+          "M1"
+        ],
+        "reason": "Required to build the email signup feature."
+      },
+      {
+        "id": "Q3",
+        "question": "Where should contact form submissions be sent?",
+        "priority": "HIGH",
+        "related_ids": [
+          "R2",
+          "M2"
+        ],
+        "reason": "Required to build the contact form feature."
+      },
+      {
+        "id": "Q4",
+        "question": "Is there a firm deadline for the launch?",
+        "priority": "MEDIUM",
+        "related_ids": [
+          "A2",
+          "R5"
+        ],
+        "reason": "Clarifies the vague wording \"ideally before the end of next quarter or whenever you can manage\"."
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "id": "AC1",
+        "text": "The landing page is delivered for the new product launch.",
+        "basis": "confirmed",
+        "related_ids": [
+          "R1"
+        ],
+        "approval_status": "supported_by_request"
+      },
+      {
+        "id": "AC2",
+        "text": "A contact form is present on the landing page.",
+        "basis": "confirmed",
+        "related_ids": [
+          "R2"
+        ],
+        "approval_status": "supported_by_request"
+      },
+      {
+        "id": "AC3",
+        "text": "An email signup box is present on the landing page.",
+        "basis": "confirmed",
+        "related_ids": [
+          "R3"
+        ],
+        "approval_status": "supported_by_request"
+      }
+    ],
+    "project_brief": {
+      "overview": "The client needs a landing page for a new product launch featuring a contact form and an email signup box.",
+      "objectives": [],
+      "confirmed_functional": [
+        {
+          "text": "Include a contact form",
+          "requirement_ids": [
+            "R2"
+          ],
+          "status": "confirmed"
+        },
+        {
+          "text": "Include an email signup box",
+          "requirement_ids": [
+            "R3"
+          ],
+          "status": "confirmed"
+        }
+      ],
+      "confirmed_non_functional": [],
+      "deliverables": [
+        {
+          "text": "Build a landing page for a new product launch",
+          "requirement_ids": [
+            "R1"
+          ],
+          "status": "confirmed"
+        }
+      ],
+      "technical_constraints": [],
+      "dependencies": [],
+      "unresolved": [
+        {
+          "text": "Build the landing page quickly (needs clarification: The term 'quickly' is subjective and lacks a specific timeframe.)",
+          "requirement_ids": [
+            "R4"
+          ],
+          "status": "unclear"
+        },
+        {
+          "text": "Launch ideally before the end of next quarter or whenever you can manage (needs clarification: The timeline uses hedging terms and is not a firm commitment.)",
+          "requirement_ids": [
+            "R5"
+          ],
+          "status": "unclear"
+        },
+        {
+          "text": "[HIGH] Email service integration: Needed to know where submitted email addresses should be stored or sent.",
+          "requirement_ids": [
+            "M1"
+          ],
+          "status": "missing"
+        },
+        {
+          "text": "[HIGH] Contact form destination: Needed to know where contact form messages should be delivered.",
+          "requirement_ids": [
+            "M2"
+          ],
+          "status": "missing"
+        },
+        {
+          "text": "[MEDIUM] Hosting and domain: Needed to deploy and publish the landing page online.",
+          "requirement_ids": [
+            "M3"
+          ],
+          "status": "missing"
+        }
+      ],
+      "risks_and_ambiguities": [
+        {
+          "text": "[HIGH] Implementing the contact form and email signup without knowing their integration endpoints may lead to rework.",
+          "requirement_ids": [
+            "K1",
+            "R2",
+            "R3",
+            "M1",
+            "M2"
+          ],
+          "status": "risk"
+        },
+        {
+          "text": "\"built quickly\": 'Quickly' is subjective.",
+          "requirement_ids": [
+            "A1",
+            "R4"
+          ],
+          "status": "ambiguity"
+        },
+        {
+          "text": "\"ideally before the end of next quarter or whenever you can manage\": Hedging terms make the deadline non-committal.",
+          "requirement_ids": [
+            "A2",
+            "R5"
+          ],
+          "status": "ambiguity"
+        }
+      ],
+      "clarification_questions": [
+        {
+          "text": "[HIGH] What is your target delivery date?",
+          "requirement_ids": [
+            "R4",
+            "A1"
+          ],
+          "status": "question"
+        },
+        {
+          "text": "[HIGH] Which email service provider should the signup box connect to?",
+          "requirement_ids": [
+            "R3",
+            "M1"
+          ],
+          "status": "question"
+        },
+        {
+          "text": "[HIGH] Where should contact form submissions be sent?",
+          "requirement_ids": [
+            "R2",
+            "M2"
+          ],
+          "status": "question"
+        },
+        {
+          "text": "[MEDIUM] Is there a firm deadline for the launch?",
+          "requirement_ids": [
+            "A2",
+            "R5"
+          ],
+          "status": "question"
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "text": "The landing page is delivered for the new product launch.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "status": "supported_by_request"
+        },
+        {
+          "text": "A contact form is present on the landing page.",
+          "requirement_ids": [
+            "R2"
+          ],
+          "status": "supported_by_request"
+        },
+        {
+          "text": "An email signup box is present on the landing page.",
+          "requirement_ids": [
+            "R3"
+          ],
+          "status": "supported_by_request"
+        }
+      ]
+    },
+    "validation": {
+      "evidence_checked": 7,
+      "evidence_valid": 7,
+      "evidence_invalid": 0,
+      "evidence_validity_rate": 1.0,
+      "unsupported_requirement_rate": 0.0,
+      "requirements_demoted": 0,
+      "duplicates_removed": 0,
+      "warnings": [
+        "The first model output was unusable; a repair call was needed"
+      ],
+      "note": "Evidence verification only confirms that the quoted text exists in the request. It does not prove that the interpretation is semantically correct."
+    },
+    "metadata": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "mock": false,
+      "request_length": 180
+    }
+  },
+  {
+    "original_request": "Deliver the following: a responsive marketing website, an iOS app, an Android app, an admin web dashboard for managing users, and API documentation. The marketing website should be ready first, followed by the mobile apps.",
+    "project_overview": "The client requests a responsive marketing website, an iOS app, an Android app, an admin web dashboard for managing users, and API documentation, with the marketing website to be delivered first followed by the mobile apps.",
+    "confirmed_requirements": [
+      {
+        "evidence_valid": true,
+        "evidence_match": "exact",
+        "evidence_start": 23,
+        "evidence_end": 53,
+        "flags": [],
+        "id": "R1",
+        "description": "Deliver a responsive marketing website",
+        "category": "deliverable",
+        "classification": "confirmed",
+        "evidence": "a responsive marketing website",
+        "confidence": "high",
+        "clarification_needed": null
+      },
+      {
+        "evidence_valid": true,
+        "evidence_match": "exact",
+        "evidence_start": 55,
+        "evidence_end": 65,
+        "flags": [],
+        "id": "R2",
+        "description": "Deliver an iOS app",
+        "category": "deliverable",
+        "classification": "confirmed",
+        "evidence": "an iOS app",
+        "confidence": "high",
+        "clarification_needed": null
+      },
+      {
+        "evidence_valid": true,
+        "evidence_match": "exact",
+        "evidence_start": 67,
+        "evidence_end": 81,
+        "flags": [],
+        "id": "R3",
+        "description": "Deliver an Android app",
+        "category": "deliverable",
+        "classification": "confirmed",
+        "evidence": "an Android app",
+        "confidence": "high",
+        "clarification_needed": null
+      },
+      {
+        "evidence_valid": true,
+        "evidence_match": "exact",
+        "evidence_start": 83,
+        "evidence_end": 124,
+        "flags": [],
+        "id": "R4",
+        "description": "Deliver an admin web dashboard for managing users",
+        "category": "deliverable",
+        "classification": "confirmed",
+        "evidence": "an admin web dashboard for managing users",
+        "confidence": "high",
+        "clarification_needed": null
+      },
+      {
+        "evidence_valid": true,
+        "evidence_match": "exact",
+        "evidence_start": 130,
+        "evidence_end": 147,
+        "flags": [],
+        "id": "R5",
+        "description": "Deliver API documentation",
+        "category": "deliverable",
+        "classification": "confirmed",
+        "evidence": "API documentation",
+        "confidence": "high",
+        "clarification_needed": null
+      },
+      {
+        "evidence_valid": true,
+        "evidence_match": "exact",
+        "evidence_start": 149,
+        "evidence_end": 192,
+        "flags": [],
+        "id": "R6",
+        "description": "The marketing website should be ready first",
+        "category": "deadline",
+        "classification": "confirmed",
+        "evidence": "The marketing website should be ready first",
+        "confidence": "high",
+        "clarification_needed": null
+      }
+    ],
+    "unclear_requirements": [],
+    "unverified_requirements": [],
+    "missing_information": [
+      {
+        "id": "M1",
+        "topic": "Target Deadlines",
+        "why_it_matters": "Without specific target dates or milestones, planning project phases and release schedules is impossible.",
+        "category": "deadline",
+        "priority": "HIGH",
+        "priority_reason": "Deadlines dictate resource allocation and project velocity.",
+        "related_ids": [
+          "R6"
+        ]
+      },
+      {
+        "id": "M2",
+        "topic": "Budget",
+        "why_it_matters": "No financial constraints or budget details are provided to scope the deliverables.",
+        "category": "budget",
+        "priority": "HIGH",
+        "priority_reason": "Budget limits the scale and depth of features implemented across platforms.",
+        "related_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ]
+      },
+      {
+        "id": "M4",
+        "topic": "Functional Requirements for Apps and Website",
+        "why_it_matters": "Deliverables are named at a high level without detailing screens, features, or user flows.",
+        "category": "functional",
+        "priority": "HIGH",
+        "priority_reason": "Detailed features are required to estimate effort and build the software correctly.",
+        "related_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ]
+      },
+      {
+        "id": "M3",
+        "topic": "Tech Stack",
+        "why_it_matters": "No technologies, frameworks, or hosting providers are specified for the website, apps, and API.",
+        "category": "technical_constraint",
+        "priority": "MEDIUM",
+        "priority_reason": "Affects architecture design and developer hiring.",
+        "related_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ]
+      }
+    ],
+    "ambiguities": [],
+    "contradictions": [],
+    "risks": [
+      {
+        "id": "K1",
+        "description": "Developing five distinct deliverables without a timeline or detailed functional specs risks severe misalignment on final output.",
+        "priority": "HIGH",
+        "priority_reason": "Undefine scope and lack of timelines for multiple platforms creates a high risk of scope creep and missed expectations.",
+        "related_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "M1",
+          "M4"
+        ]
+      }
+    ],
+    "clarification_questions": [
+      {
+        "id": "Q1",
+        "question": "What is the target completion date or deadline for the marketing website?",
+        "priority": "HIGH",
+        "related_ids": [
+          "R1",
+          "R6",
+          "M1"
+        ],
+        "reason": "Establishes the primary milestone for the first required deliverable."
+      },
+      {
+        "id": "Q2",
+        "question": "What is the overall project budget?",
+        "priority": "HIGH",
+        "related_ids": [
+          "M2"
+        ],
+        "reason": "Needed to determine resource capacity and feasibility of the multi-platform scope."
+      },
+      {
+        "id": "Q3",
+        "question": "What specific features and user flows should be included in the iOS and Android apps?",
+        "priority": "HIGH",
+        "related_ids": [
+          "R2",
+          "R3",
+          "M4"
+        ],
+        "reason": "The app deliverables are currently undefined beyond their titles."
+      },
+      {
+        "id": "Q4",
+        "question": "Are there any preferred technologies or hosting providers for this project?",
+        "priority": "MEDIUM",
+        "related_ids": [
+          "M3"
+        ],
+        "reason": "Informs technical architecture decisions."
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "id": "AC1",
+        "text": "The marketing website is completed and delivered prior to the mobile apps.",
+        "basis": "confirmed",
+        "related_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R6"
+        ],
+        "approval_status": "supported_by_request"
+      },
+      {
+        "id": "AC2",
+        "text": "An admin web dashboard exists with functionality for managing users.",
+        "basis": "confirmed",
+        "related_ids": [
+          "R4"
+        ],
+        "approval_status": "supported_by_request"
+      }
+    ],
+    "project_brief": {
+      "overview": "The client requests a responsive marketing website, an iOS app, an Android app, an admin web dashboard for managing users, and API documentation, with the marketing website to be delivered first followed by the mobile apps.",
+      "objectives": [],
+      "confirmed_functional": [],
+      "confirmed_non_functional": [],
+      "deliverables": [
+        {
+          "text": "Deliver a responsive marketing website",
+          "requirement_ids": [
+            "R1"
+          ],
+          "status": "confirmed"
+        },
+        {
+          "text": "Deliver an iOS app",
+          "requirement_ids": [
+            "R2"
+          ],
+          "status": "confirmed"
+        },
+        {
+          "text": "Deliver an Android app",
+          "requirement_ids": [
+            "R3"
+          ],
+          "status": "confirmed"
+        },
+        {
+          "text": "Deliver an admin web dashboard for managing users",
+          "requirement_ids": [
+            "R4"
+          ],
+          "status": "confirmed"
+        },
+        {
+          "text": "Deliver API documentation",
+          "requirement_ids": [
+            "R5"
+          ],
+          "status": "confirmed"
+        }
+      ],
+      "technical_constraints": [
+        {
+          "text": "Deadline: The marketing website should be ready first",
+          "requirement_ids": [
+            "R6"
+          ],
+          "status": "confirmed"
+        }
+      ],
+      "dependencies": [],
+      "unresolved": [
+        {
+          "text": "[HIGH] Target Deadlines: Without specific target dates or milestones, planning project phases and release schedules is impossible.",
+          "requirement_ids": [
+            "M1"
+          ],
+          "status": "missing"
+        },
+        {
+          "text": "[HIGH] Budget: No financial constraints or budget details are provided to scope the deliverables.",
+          "requirement_ids": [
+            "M2"
+          ],
+          "status": "missing"
+        },
+        {
+          "text": "[HIGH] Functional Requirements for Apps and Website: Deliverables are named at a high level without detailing screens, features, or user flows.",
+          "requirement_ids": [
+            "M4"
+          ],
+          "status": "missing"
+        },
+        {
+          "text": "[MEDIUM] Tech Stack: No technologies, frameworks, or hosting providers are specified for the website, apps, and API.",
+          "requirement_ids": [
+            "M3"
+          ],
+          "status": "missing"
+        }
+      ],
+      "risks_and_ambiguities": [
+        {
+          "text": "[HIGH] Developing five distinct deliverables without a timeline or detailed functional specs risks severe misalignment on final output.",
+          "requirement_ids": [
+            "K1",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5",
+            "M1",
+            "M4"
+          ],
+          "status": "risk"
+        }
+      ],
+      "clarification_questions": [
+        {
+          "text": "[HIGH] What is the target completion date or deadline for the marketing website?",
+          "requirement_ids": [
+            "R1",
+            "R6",
+            "M1"
+          ],
+          "status": "question"
+        },
+        {
+          "text": "[HIGH] What is the overall project budget?",
+          "requirement_ids": [
+            "M2"
+          ],
+          "status": "question"
+        },
+        {
+          "text": "[HIGH] What specific features and user flows should be included in the iOS and Android apps?",
+          "requirement_ids": [
+            "R2",
+            "R3",
+            "M4"
+          ],
+          "status": "question"
+        },
+        {
+          "text": "[MEDIUM] Are there any preferred technologies or hosting providers for this project?",
+          "requirement_ids": [
+            "M3"
+          ],
+          "status": "question"
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "text": "The marketing website is completed and delivered prior to the mobile apps.",
+          "requirement_ids": [
+            "R1",
+            "R2",
+            "R3",
+            "R6"
+          ],
+          "status": "supported_by_request"
+        },
+        {
+          "text": "An admin web dashboard exists with functionality for managing users.",
+          "requirement_ids": [
+            "R4"
+          ],
+          "status": "supported_by_request"
+        }
+      ]
+    },
+    "validation": {
+      "evidence_checked": 6,
+      "evidence_valid": 6,
+      "evidence_invalid": 0,
+      "evidence_validity_rate": 1.0,
+      "unsupported_requirement_rate": 0.0,
+      "requirements_demoted": 0,
+      "duplicates_removed": 0,
+      "warnings": [
+        "Confirmed requirements with no acceptance criterion: R5"
+      ],
+      "note": "Evidence verification only confirms that the quoted text exists in the request. It does not prove that the interpretation is semantically correct."
+    },
+    "metadata": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "mock": false,
+      "request_length": 222
+    }
+  }
+]
