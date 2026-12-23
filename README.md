@@ -1,85 +1,87 @@
 # BriefReady
 
-### Transforming Unclear Project Requests into Structured, Actionable Briefs.
+### From Unclear Requirements to Actionable Project Briefs
 
-\<p align="center">   An AI-powered requirements analysis platform that converts unstructured client requests into clear, evidence-backed project briefs. \</p>
+**BriefReady** is an AI-powered requirements analysis platform that transforms unstructured client requests into clear, structured and evidence-backed project briefs.
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61DAFB?logo=react&logoColor=black](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61DAFB?logo=react\&logoColor=black)" alt="React and Vite" />   \<img src="[https://img.shields.io/badge/Backend-FastAPI-009688?logo=fastapi&logoColor=white](https://img.shields.io/badge/Backend-FastAPI-009688?logo=fastapi\&logoColor=white)" alt="FastAPI" />   \<img src="[https://img.shields.io/badge/Language-Python-3776AB?logo=python&logoColor=white](https://img.shields.io/badge/Language-Python-3776AB?logo=python\&logoColor=white)" alt="Python" />   \<img src="[https://img.shields.io/badge/AI-Google%20Gemini-4285F4?logo=google&logoColor=white](https://img.shields.io/badge/AI-Google%20Gemini-4285F4?logo=google\&logoColor=white)" alt="Google Gemini" /> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Frontend-React%20%2B%20Vite-blue" alt="React and Vite" />
+  <img src="https://img.shields.io/badge/Backend-FastAPI-green" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Language-Python-yellow" alt="Python" />
+  <img src="https://img.shields.io/badge/AI-Google%20Gemini-blue" alt="Google Gemini" />
+</p>
 
 ---
 
-## ✨ Overview
+## Overview
 
 Client requirements are often incomplete, ambiguous and scattered across informal conversations.
 
-**BriefReady** transforms these requests into structured project briefs by identifying:
+BriefReady analyzes these requests and identifies:
 
 - Confirmed and unclear requirements.
 - Missing information and ambiguities.
-- Contradictions and potential project risks.
+- Contradictions and potential risks.
 - Client clarification questions.
 - Deliverables and acceptance criteria.
 
-> **Our principle:** AI should clarify requirements, not silently invent them.
+> **Core principle:** AI should clarify requirements, not silently invent them.
 
-## 🏗️ Architecture
+## Architecture
 
 ```mermaid
 flowchart TD
-    A["User"] --> B["React + Vite Frontend"]
-    B -->|"POST /api/v1/briefs/analyze"| C["FastAPI Backend"]
+    A["User"] --> B["React Frontend"]
+    B --> C["FastAPI Backend"]
     C --> D["BriefReady AI Engine"]
-    D --> E["Google Gemini API"]
-    E --> F["Structured Extraction"]
-    F --> G["Evidence Verification"]
-    G --> H["Deterministic Analysis"]
-    H --> I["Risk & Contradiction Analysis"]
-    I --> J["Brief Generation"]
-    J --> K["Structured JSON Response"]
-    K --> B
+    D <--> E["Google Gemini API"]
+    D --> F["Evidence Verification"]
+    F --> G["Deterministic Analysis"]
+    G --> H["Risk Analysis"]
+    H --> I["Brief Generation"]
+    I --> J["Structured JSON Response"]
+    J --> B
 ```
 
-## 🧠 AI Processing Pipeline
+## AI Processing Pipeline
 
-BriefReady combines LLM-based extraction with deterministic Python processing.
-
-| Stage               | Responsibility                                         |
-| ------------------- | ------------------------------------------------------ |
-| Extraction          | Extract project requirements using Gemini              |
+| Stage | Function |
+|---|---|
+| Extraction | Extract project requirements using Gemini |
 | Evidence Validation | Verify extracted evidence against the original request |
-| Analysis            | Detect vague wording and missing information           |
-| Risk Analysis       | Identify contradictions and prioritize risks           |
-| Brief Generation    | Generate a structured project brief                    |
+| Analysis | Detect vague wording and missing information |
+| Risk Analysis | Identify contradictions and prioritize risks |
+| Brief Generation | Generate the structured project brief |
 
-**Key feature:** Unsupported requirements are separated from verified requirements instead of being silently treated as confirmed facts.
+**Key capability:** Unsupported requirements are separated from verified requirements instead of being silently treated as confirmed facts.
 
-## ⚙️ Technology Stack
+## Technology Stack
 
-| Layer       | Technology                |
-| ----------- | ------------------------- |
-| Frontend    | React, Vite, Tailwind CSS |
-| Backend     | Python, FastAPI           |
-| AI Engine   | Python                    |
-| AI Provider | Google Gemini API         |
-| Validation  | Pydantic                  |
-| Testing     | Pytest                    |
+| Component | Technology |
+|---|---|
+| Frontend | React, Vite, Tailwind CSS |
+| Backend | Python, FastAPI |
+| AI Engine | Python |
+| AI Provider | Google Gemini API |
+| Validation | Pydantic |
+| Testing | Pytest |
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 O-n-/
 ├── frontend/          # React application
-├── backend/           # FastAPI application
+├── backend/           # FastAPI service
 │   └── app/
 │       └── main.py
-├── ai_engine/         # AI processing pipeline
-│   ├── backend/       # Extraction, validation, analysis
+├── ai_engine/         # AI processing engine
+│   ├── backend/       # Extraction and analysis
 │   ├── tests/
 │   └── evaluation/
 └── README.md
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Clone the repository
 
@@ -88,7 +90,7 @@ git clone https://github.com/pankajsoni1661-stack/O-n-.git
 cd O-n-
 ```
 
-### 2. Configure Gemini
+### 2. Configure environment variables
 
 Create `ai_engine/.env`:
 
@@ -104,13 +106,13 @@ GEMINI_MODEL=your_model_name
 python -m venv backend/venv
 ```
 
-Activate on Windows PowerShell:
+Activate on Windows:
 
 ```powershell
 .\backend\venv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+Install:
 
 ```bash
 pip install -r backend/requirements.txt
@@ -124,7 +126,7 @@ cd backend
 python -m uvicorn app.main:app --reload
 ```
 
-API documentation: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+API documentation: http://127.0.0.1:8000/docs
 
 ### 5. Start the frontend
 
@@ -141,15 +143,15 @@ Create `frontend/.env`:
 VITE_API_BASE_URL=http://127.0.0.1:8000/api/v1/briefs
 ```
 
-Run:
+Start:
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173).
+Open http://localhost:5173.
 
-## 🔌 API
+## API
 
 **Analyze a project request**
 
@@ -163,9 +165,9 @@ Example request:
 }
 ```
 
-The API returns the structured analysis generated by the AI engine.
+The endpoint returns a structured analysis generated by the AI engine.
 
-## 🧪 Testing
+## Testing
 
 Run the AI engine test suite:
 
@@ -176,33 +178,27 @@ python -m pytest tests -v
 
 **Previously verified: 99 tests passed.**
 
-## ☁️ Deployment
+## Deployment
 
-The application can be deployed as two separate services:
+The application can be deployed using separate frontend and backend services.
 
-- **Frontend:** Vercel or another static hosting provider.
-- **Backend:** Render or another Python-compatible hosting provider.
+- Frontend: Vercel or equivalent static hosting.
+- Backend: Render or equivalent Python hosting.
 
-Configure the production frontend API URL and allow its origin in backend CORS settings.
+Production deployment requires configuring the frontend API URL, backend CORS origins and Gemini environment variables.
 
-Keep Gemini API credentials exclusively in backend environment variables.
+Keep all API credentials on the backend.
 
-*Public deployment URLs will be added after deployment.*
-
-## 🔮 Future Scope
+## Future Scope
 
 - PostgreSQL-backed project history.
 - User authentication.
-- PDF/DOCX export.
+- PDF and DOCX export.
 - Collaborative brief review.
 - Additional AI providers.
 
 ---
 
-\<p align="center">
-&#x20; \<strong>BriefReady — From vague requirements to actionable project clarity.\</strong>
-\</p>
+### BriefReady
 
-\<p align="center">
-&#x20; Built with React, FastAPI, Python and Google Gemini.
-\</p>
+**Turning unclear client requests into actionable project clarity.**
