@@ -33,6 +33,12 @@ jobs:
           LLM_PROVIDER: mock
         run: python -m pytest tests -q
 
+      - name: Run engine tests
+        working-directory: ai_engine
+        env:
+          LLM_PROVIDER: mock
+        run: python -m pytest tests -q
+
   frontend-build:
     runs-on: ubuntu-latest
     steps:
