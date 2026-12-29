@@ -398,3 +398,31 @@ details p { margin-top: 10px; }
     grid-template-columns: 1fr;
   }
 }
+
+.project-save {
+  display: flex;
+  align-items: end;
+  gap: .8rem;
+  flex-wrap: wrap;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.project-save label, .review-controls label { display: grid; gap: .35rem; }
+.project-save label:first-child { flex: 1 1 16rem; }
+.project-save input, .project-save select, .review-controls select {
+  min-width: 0;
+  width: 100%;
+  padding: .5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: .5rem;
+  background: white;
+  color: #18233b;
+}
+.project-save .notice { width: 100%; margin: 0; }
+.project-name small { display: block; font-weight: normal; margin-top: .35rem; }
+.result-body { min-width: 0; }
+.review-controls { display: grid; gap: .75rem; margin: .75rem 0; }
+.review-controls button { justify-self: start; }
+.brief-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.reply-change { padding: .5rem 0; }
+@media (max-width: 720px) { .brief-comparison { grid-template-columns: 1fr; } }
