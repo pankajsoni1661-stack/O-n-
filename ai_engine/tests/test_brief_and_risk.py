@@ -134,3 +134,21 @@ def test_full_pipeline_with_mock(monkeypatch):
     assert "fabricated" not in json.dumps(res.project_brief.model_dump())
     assert res.validation.evidence_validity_rate == pytest.approx(0.667, abs=0.001)
     json.dumps(res.model_dump(mode="json"))
+def test_brief_holds_conflicting_requirements_for_clarification():
+    source = "Allow guest checkout. Every buyer must sign in before paying."
+    result = make({
+        "requirements": [
+            {"id": "R1", "description": "Allow guest checkout", "category": "functional",
+             "classification": "confirmed", "evidence": "Allow guest checkout"},
+            {"id": "R2", "description": "Require buyer login before payment", "category": "functional",
+             "classification": "confirmed", "evidence": "Every buyer must sign in before paying"},
+        ],
+        "contradictions": [{
+            "id": "C1", "statements": [{"quote": "Allow guest checkout"},
+                                       {"quote": "Every buyer must sign in before paying"}],
+            "explanation": "The two checkout rules need clarification.",
+        }],
+    }, source)
+    brief = generate_brief(result)
+    assert brief.confirmed_functional == []
+    assert {r.requirement_ids[0] for r in brief.unresolved} == {"R1", "R2"}
