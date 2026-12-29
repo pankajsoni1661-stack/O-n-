@@ -1,8 +1,5 @@
-"""Central configuration for the BriefReady AI engine.
 
-Reads settings from environment variables (and a local .env file).
-No other module reads os.environ directly, and no API key is ever hardcoded.
-"""
+"""Central configuration for the BriefReady AI engine."""
 from __future__ import annotations
 
 import logging
@@ -15,7 +12,7 @@ from dotenv import load_dotenv
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(PROJECT_ROOT / ".env")
 
-SUPPORTED_PROVIDERS = ("mock", "gemini")
+SUPPORTED_PROVIDERS = ("mock", "gemini", "groq")
 
 
 class ConfigError(Exception):
@@ -47,37 +44,39 @@ class Settings:
     log_level: str
 
     def masked_key(self) -> str:
-        """Safe-to-print version of the API key."""
         if not self.api_key:
             return "(not set)"
         return f"{self.api_key[:4]}...{self.api_key[-2:]}" if len(self.api_key) > 8 else "****"
 
 
 def load_settings() -> Settings:
-    """Read settings from the environment. Called fresh each time so tests can change env vars."""
     provider = os.getenv("LLM_PROVIDER", "mock").strip().lower()
+
     if provider not in SUPPORTED_PROVIDERS:
         raise ConfigError(
             f"LLM_PROVIDER must be one of {SUPPORTED_PROVIDERS}, got {provider!r}"
         )
 
-    api_key = (os.getenv("GEMINI_API_KEY") or "").strip() or None
-    model = (os.getenv("GEMINI_MODEL") or "").strip()
-
     if provider == "gemini":
+        api_key = (os.getenv("GEMINI_API_KEY") or "").strip() or None
+        model = (os.getenv("GEMINI_MODEL") or "").strip()
+    elif provider == "groq":
+        api_key = (os.getenv("GROQ_API_KEY") or "").strip() or None
+        model = (os.getenv("GROQ_MODEL") or "openai/gpt-oss-20b").strip()
+    else:
+        api_key = None
+        model = "mock-canned"
+
+    if provider in ("gemini", "groq"):
         if not api_key:
-            raise ConfigError(
-                "LLM_PROVIDER=gemini but GEMINI_API_KEY is empty. "
-                "Add it to your .env file, or set LLM_PROVIDER=mock."
-            )
+            key_name = "GEMINI_API_KEY" if provider == "gemini" else "GROQ_API_KEY"
+            raise ConfigError(f"{key_name} is empty. Add it to your .env file.")
         if not model:
-            raise ConfigError(
-                "LLM_PROVIDER=gemini but GEMINI_MODEL is empty. "
-                "Copy a currently available free model ID from aistudio.google.com."
-            )
+            raise ConfigError(f"Model name is empty for provider {provider}.")
 
     min_chars = _get_int("MIN_INPUT_CHARS", 10, minimum=1)
     max_chars = _get_int("MAX_INPUT_CHARS", 20000, minimum=1)
+
     if min_chars >= max_chars:
         raise ConfigError("MIN_INPUT_CHARS must be smaller than MAX_INPUT_CHARS")
 
@@ -98,7 +97,6 @@ def load_settings() -> Settings:
 
 
 def configure_logging(level: str = "INFO") -> None:
-    """Basic logging setup. Convention: never log client request text, only lengths and counts."""
     logging.basicConfig(
         level=getattr(logging, level),
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
