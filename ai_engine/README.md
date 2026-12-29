@@ -26,7 +26,7 @@ copy .env.example .env      # then edit .env
 python -m backend.config    # prints the active configuration
 ```
 `.env`: `LLM_PROVIDER=mock` needs no key. For Gemini set `LLM_PROVIDER=gemini`, `GEMINI_API_KEY`,
-and `GEMINI_MODEL` (copy a current model ID from https://aistudio.google.com/). Never commit `.env`.
+and `GEMINI_MODEL` (copy a current model ID from https://aistudio.google.com/). For Groq set `LLM_PROVIDER=groq`, `GROQ_API_KEY` and `GROQ_MODEL`. Never commit `.env`.
 Free-tier prompts may be used by the provider to improve its products: do not send real client data.
 
 ## Integration contract (for the FastAPI developer)
@@ -84,7 +84,7 @@ treat the numbers as indicative. Reports from `LLM_PROVIDER=mock` are meaningles
 ## Layout
 - `backend/ai_engine.py`: pipeline and public functions
 - `backend/prompts.py`: all prompt text
-- `backend/llm_client.py`: provider interface (mock, Gemini); add providers here only
+- `backend/llm_client.py`: provider interface (mock, Groq, Gemini); add providers here only
 - `backend/schemas.py`: Pydantic models
 - `backend/validator.py`: input checks, evidence verification, integrity checks
 - `backend/analyzer.py`: vocabulary scan, unclear/question coverage
