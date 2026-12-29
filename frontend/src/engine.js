@@ -160,12 +160,18 @@ export function createProject(data, sample, saved = null) {
 
   return {
     id: saved?.id || null,
+    workspaceKey: saved?.id || crypto.randomUUID(),
 
-    // Prefer the saved title; otherwise generate one from the request.
-    name: getProjectName({
-      original_request:
-        saved?.name || source?.original_request || ''
-    }),
+    name: saved?.name || getProjectName(source),
+    version: saved?.version ?? null,
+    updatedAt: saved?.updated_at ?? null,
+    status: stored.status || 'Draft',
+    questionStatuses: stored.question_statuses || {},
+    evidenceReviews: stored.evidence_reviews || {},
+    dirty: !saved && !sample,
+    editRevision: 0,
+    saving: false,
+    saveError: '',
 
     data: source,
     sample: Boolean(sample),
@@ -224,33 +230,37 @@ export async function listProjects() {
   return api('/api/v1/projects')
 }
 
-export async function saveProject(data, project) {
-  return api('/api/v1/projects', {
-    method: 'POST',
-
-    body: JSON.stringify({
-      name: getProjectName(data),
-      original_request: data.original_request,
-      analysis: data,
-
-      brief: {
-        draft: project.draft,
-        completed: project.completed,
-        questions: project.questions,
-        project_brief: data.project_brief,
-      },
-    }),
-  })
+function workspaceBrief(project) {
+  return {
+    draft: project.draft,
+    completed: project.completed,
+    questions: project.questions,
+    project_brief: project.data.project_brief,
+    question_statuses: project.questionStatuses,
+    evidence_reviews: project.evidenceReviews,
+    status: project.status,
+  }
 }
 
-export async function updateProjectBrief(projectId, brief) {
-  return api(
-    `/api/v1/projects/${encodeURIComponent(projectId)}/brief?note=Saved%20workspace%20edits`,
-    {
-      method: 'PUT',
-      body: JSON.stringify(brief),
-    }
-  )
+export async function saveProject(project) {
+  const brief = workspaceBrief(project)
+  if (project.id) {
+    const query = new URLSearchParams({ expected_version: project.version, name: project.name })
+    const result = await api(
+      `/api/v1/projects/${encodeURIComponent(project.id)}/brief?${query}`,
+      { method: 'PUT', body: JSON.stringify(brief) },
+    )
+    return { ...result, id: project.id }
+  }
+  return api('/api/v1/projects', {
+    method: 'POST',
+    body: JSON.stringify({
+      name: project.name,
+      original_request: project.data.original_request,
+      analysis: project.data,
+      brief,
+    }),
+  })
 }
 
 export async function listProposals(projectId) {
@@ -259,13 +269,14 @@ export async function listProposals(projectId) {
   )
 }
 
-export async function submitClientReply(projectId, replyText) {
+export async function submitClientReply(projectId, replyText, questionId) {
   return api(
     `/api/v1/projects/${encodeURIComponent(projectId)}/replies`,
     {
       method: 'POST',
       body: JSON.stringify({
         reply_text: replyText,
+        question_id: questionId || null,
       }),
     }
   )
@@ -276,7 +287,7 @@ export async function decideClientProposal(
   proposalId,
   decision,
   editedBrief = null,
-  note = ''
+  questionStatus = 'open'
 ) {
   return api(
     `/api/v1/projects/${encodeURIComponent(projectId)}/proposals/${encodeURIComponent(proposalId)}/decision`,
@@ -285,7 +296,7 @@ export async function decideClientProposal(
       body: JSON.stringify({
         decision,
         edited_brief: editedBrief,
-        note,
+        question_status: questionStatus,
       }),
     }
   )
