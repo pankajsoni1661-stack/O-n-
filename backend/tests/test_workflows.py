@@ -22,8 +22,9 @@ def make_project():
     project = workflows.create_project(workflows.ProjectCreate(
         name="Test project",
         original_request="Build a small project dashboard for the team.",
-        analysis={"confirmed_requirements": []},
-        brief={"overview": "Initial scope", "deliverables": []},
+        analysis={"confirmed_requirements": [], "clarification_questions": [{"id": "Q1", "question": "What is the deadline?"}]},
+        brief={"overview": "Initial scope", "draft": "Initial scope", "deliverables": [],
+               "completed": ["R1"], "questions": ["When should we launch?"]},
     ), user=user)
     return project, user
 
@@ -31,10 +32,14 @@ def make_project():
 def make_proposal(project_id, proposed_brief):
     reply_id, proposal_id = str(uuid.uuid4()), str(uuid.uuid4())
     with workflows._database() as db:
-        db.execute("INSERT INTO client_replies VALUES (?,?,?,?,?)",
+        db.execute("INSERT INTO client_replies (id,project_id,reply_text,interpretation_json,created_at) VALUES (?,?,?,?,?)",
                    (reply_id, project_id, "Please update the overview.", "{}", workflows._now()))
-        db.execute("INSERT INTO change_proposals VALUES (?,?,?,?,?,'pending',NULL,?,NULL)",
-                   (proposal_id, project_id, reply_id, "[]", json.dumps(proposed_brief), workflows._now()))
+        db.execute(
+            "INSERT INTO change_proposals (id,project_id,reply_id,changes_json,proposed_brief_json,status,created_at,base_version)"
+            " VALUES (?,?,?,?,?,'pending',?,?)",
+            (proposal_id, project_id, reply_id, "[]", json.dumps(proposed_brief), workflows._now(),
+             workflows._brief_version(db, project_id)),
+        )
     return proposal_id
 
 
@@ -48,17 +53,18 @@ def test_project_and_version_persistence(isolated_db):
 
 def test_accept_reject_and_duplicate_decision(isolated_db):
     project, user = make_project()
-    accepted = make_proposal(project["id"], {"overview": "Approved"})
+    accepted = make_proposal(project["id"], {"draft": "Approved", "completed": []})
     result = workflows.decide_proposal(project["id"], accepted, workflows.ProposalDecision(decision="accept"), user=user)
     assert result["brief_updated"] is True
-    assert workflows.get_project(project["id"], user=user)["brief"]["overview"] == "Approved"
+    assert result["brief"]["completed"] == ["R1"]
+    assert workflows.get_project(project["id"], user=user)["brief"]["draft"] == "Approved"
     with pytest.raises(HTTPException) as error:
         workflows.decide_proposal(project["id"], accepted, workflows.ProposalDecision(decision="accept"), user=user)
     assert error.value.status_code == 409
-    rejected = make_proposal(project["id"], {"overview": "Rejected"})
+    rejected = make_proposal(project["id"], {"draft": "Rejected"})
     result = workflows.decide_proposal(project["id"], rejected, workflows.ProposalDecision(decision="reject"), user=user)
     assert result["brief_updated"] is False
-    assert workflows.get_project(project["id"], user=user)["brief"]["overview"] == "Approved"
+    assert workflows.get_project(project["id"], user=user)["brief"]["draft"] == "Approved"
 
 
 def test_client_reply_creates_pending_proposal(isolated_db, monkeypatch):
@@ -117,3 +123,63 @@ def test_routes_are_registered(isolated_db):
     assert "/api/v1/projects/{project_id}/replies" in paths
     assert "/api/v1/projects/{project_id}/proposals" in paths
     assert "/api/v1/evidence/assess" in paths
+
+def test_stale_proposal_and_stale_save_preserve_newer_workspace(isolated_db):
+    project, user = make_project()
+    proposal_id = make_proposal(project["id"], {"draft": "Old proposal"})
+    newer = {**project["brief"], "draft": "Newer edits", "completed": ["R1", "R2"]}
+    result = workflows.update_brief(project["id"], newer, expected_version=1, user=user)
+    assert result["version"] == 2
+    with pytest.raises(HTTPException) as stale:
+        workflows.decide_proposal(project["id"], proposal_id, workflows.ProposalDecision(decision="accept"), user=user)
+    assert stale.value.status_code == 409
+    with pytest.raises(HTTPException) as stale_save:
+        workflows.update_brief(project["id"], project["brief"], expected_version=1, user=user)
+    assert stale_save.value.status_code == 409
+    assert workflows.get_project(project["id"], user=user)["brief"] == newer
+
+
+def test_reply_records_question_and_only_applies_draft_after_approval(isolated_db, monkeypatch):
+    from backend import llm_client
+
+    class TestClientProvider:
+        is_mock = False
+
+        def generate_json(self, system, prompt):
+            assert "When should we launch?" in prompt
+            return json.dumps({
+                "changes": [{"current_value": "Initial scope", "proposed_value": "Launch in September"}],
+                "proposed_draft": "Launch in September",
+            })
+
+    monkeypatch.setenv("LLM_PROVIDER", "mock")
+    monkeypatch.setattr(llm_client, "get_client", lambda settings: TestClientProvider())
+    project, user = make_project()
+    created = workflows.interpret_client_reply(
+        project["id"], workflows.ReplyCreate(reply_text="In September", question_id="Q1"), user=user,
+    )
+    assert workflows.get_project(project["id"], user=user)["brief"] == project["brief"]
+    proposal = workflows.list_proposals(project["id"], user=user)[0]
+    assert (proposal["reply_text"], proposal["question_id"], proposal["question_text"]) == (
+        "In September", "Q1", "When should we launch?",
+    )
+    accepted = workflows.decide_proposal(
+        project["id"], created["proposal_id"],
+        workflows.ProposalDecision(decision="edit", edited_brief={"draft": "September, exact day open"}, question_status="partial"),
+        user=user,
+    )
+    assert accepted["brief"]["draft"] == "September, exact day open"
+    assert accepted["brief"]["question_statuses"] == {"Q1": "partial"}
+    assert accepted["brief"]["questions"] == ["When should we launch?"]
+
+
+def test_evidence_decisions_and_project_status_survive_reopening(isolated_db):
+    project, user = make_project()
+    review = {"The site needs login": {"classification": "directly_stated", "decision": "accepted"}}
+    edited = {**project["brief"], "status": "Waiting for client", "evidence_reviews": review}
+    workflows.update_brief(project["id"], edited, expected_version=project["version"], name="Renamed project", user=user)
+    reopened = workflows.list_projects(user=user)[0]
+    assert reopened["name"] == "Renamed project"
+    assert reopened["brief"]["status"] == "Waiting for client"
+    assert reopened["brief"]["evidence_reviews"] == review
+    assert reopened["updated_at"] >= project["updated_at"]
