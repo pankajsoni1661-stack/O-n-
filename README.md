@@ -12,7 +12,7 @@ App](https://img.shields.io/badge/Live%20App-Open%20BriefReady-5B6EE1?style=for-
 [![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev/)
 [![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/Tests-106%20passed-success)](#testing)
+[![Tests](https://img.shields.io/badge/Tests-Pytest-success)](#testing)
 [![License](https://img.shields.io/badge/License-Add%20project%20license-lightgrey)](#license)
 
 [**Try the live application**](https://o-n-lime.vercel.app) · [**Explore
@@ -381,6 +381,10 @@ LLM_MAX_RETRIES=2
 ```
 
 Do not commit `.env` files or expose API keys in frontend code.
+The hosted backend must set `LLM_PROVIDER=groq`, `GROQ_API_KEY` and `GROQ_MODEL` for live Groq requests.
+The bundled previews and evaluation reports retain their original Gemini attribution. Those figures do not measure Groq.
+Use a persistent volume for the active SQLite database and set `BRIEFREADY_DB_PATH` to a file on that volume.
+Set the frontend origin in `CORS_ORIGINS` and set the frontend's `VITE_API_BASE_URL` to the backend origin before building.
 
 ### 5. Start the backend
 
@@ -430,7 +434,9 @@ Open the local URL printed by Vite (normally `http://localhost:5173`).
 2.  Open a saved example or enter a new client request.
 3.  Run the analysis and inspect the evidence and unresolved details.
 4.  Edit the client questions and project brief.
-5.  Save the project and reopen it from **My Projects**.
+5.  Choose **Save project**, then reopen it from **My Projects**. Use **Save changes** after editing. The app warns if you close the page with unsaved work.
+6.  Under **Client replies**, choose the question the client answered, paste the reply and compare the proposed brief with the current one. Approve, edit or reject the proposal. If your project changed in the meantime, create a fresh proposal.
+7.  Under **Analysis**, choose **Classify evidence**, examine the quote and explanation, record a decision, and save the project to retain it.
 6.  Submit a client reply and inspect the proposed change.
 7.  Accept, edit, or reject the proposal.
 8.  Revisit the brief and its version history.
@@ -566,12 +572,6 @@ python -m pytest
 
 ``` bash
 PYTHONPATH="backend:ai_engine" python -m pytest
-```
-
-**Latest local verification recorded for this project:**
-
-``` text
-106 passed
 ```
 
 The suite includes AI-engine validation, evidence handling, schema
