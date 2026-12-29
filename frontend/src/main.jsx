@@ -15,7 +15,6 @@ import {
   createProject,
   listProjects,
   saveProject,
-  updateProjectBrief,
   getToken,
   clearToken,
 } from './engine'
@@ -394,60 +393,54 @@ function App() {
   const [active, setActive] = useState(null)
   const [modal, setModal] = useState('')
   const [view, setView] = useState('workspace')
-  const [dirtyRevision, setDirtyRevision] = useState(0)
+  const [loadError, setLoadError] = useState('')
+  const [loadingProjects, setLoadingProjects] = useState(false)
+  const [reloadCount, setReloadCount] = useState(0)
 
   const project = active === null ? null : projects[active]
 
   // Load the logged-in user's saved projects from the backend.
   useEffect(() => {
     if (!authenticated) {
+      setLoadError('')
+      setLoadingProjects(false)
       setProjects([])
       setActive(null)
       return
     }
 
     let cancelled = false
-
+    setLoadingProjects(true)
+    setLoadError('')
     listProjects()
       .then(rows => {
         if (!cancelled && Array.isArray(rows)) {
           setProjects(
-            rows.map(row => createProject(row.analysis, false, row))
+            previous => [...previous.filter(item => !item.id || item.dirty), ...rows
+              .filter(row => !previous.some(item => item.id === row.id && item.dirty))
+              .map(row => createProject(row.analysis, false, row))]
           )
         }
       })
-      .catch(error =>
-        console.error('Could not load saved BriefReady projects:', error)
-      )
+      .catch(error => { if (!cancelled) setLoadError(error.message) })
+      .finally(() => { if (!cancelled) setLoadingProjects(false) })
 
     return () => {
       cancelled = true
     }
-  }, [authenticated])
+  }, [authenticated, reloadCount])
 
-  // Automatically save workspace edits.
+  const hasUnsavedWork = projects.some(item => item.dirty || item.saving)
   useEffect(() => {
-    if (!dirtyRevision || active === null) return
+    if (!hasUnsavedWork) return
+    function warnBeforeClose(event) {
+      event.preventDefault()
+      event.returnValue = ''
+    }
+    window.addEventListener('beforeunload', warnBeforeClose)
+    return () => window.removeEventListener('beforeunload', warnBeforeClose)
+  }, [hasUnsavedWork])
 
-    const current = projects[active]
-
-    if (!current?.id) return
-
-    const timer = setTimeout(() => {
-      updateProjectBrief(current.id, {
-        draft: current.draft,
-        completed: current.completed,
-        questions: current.questions,
-        project_brief: current.data.project_brief,
-      }).catch(error =>
-        console.error('Could not save workspace edits:', error)
-      )
-    }, 700)
-
-    return () => clearTimeout(timer)
-  }, [dirtyRevision, projects, active])
-
-  // Navigate to a workspace project or back to the workspace.
   function navigate(index) {
     setActive(index)
     setView('workspace')
@@ -455,60 +448,47 @@ function App() {
     window.scrollTo(0, 0)
   }
 
-  // Add a new analysis and save it to the backend.
-  async function openResult(data, sample) {
-    const item = createProject(data, sample)
-
-    setProjects(previous => [item, ...previous])
+  function openResult(data, sample) {
+    setProjects(previous => [createProject(data, sample), ...previous])
     navigate(0)
-
-    if (!sample) {
-      try {
-        const saved = await saveProject(data, item)
-
-        setProjects(previous =>
-          previous.map(current =>
-            current === item
-              ? {
-                  ...current,
-                  id: saved.id,
-                  name: saved.name || current.name,
-                }
-              : current
-          )
-        )
-      } catch (error) {
-        console.error(
-          'Analysis completed, but project persistence failed:',
-          error
-        )
-
-        window.alert(
-          'The analysis is ready, but it could not be saved to the server. Check that the backend is running.'
-        )
-      }
-    }
   }
 
-  // Return to the request composer.
   function editRequest() {
-    if (project) {
-      setText(project.data.original_request)
-    }
-
+    if (project) setText(project.data.original_request)
     navigate(null)
   }
 
-  // Update the currently opened project's review data.
-  function patch(fields, persist = true) {
-    setProjects(previous =>
-      previous.map((item, index) =>
-        index === active ? { ...item, ...fields } : item
-      )
-    )
+  function patch(fields, markDirty = true) {
+    setProjects(previous => previous.map(item => {
+      if (item.workspaceKey !== project?.workspaceKey) return item
+      return {
+        ...item,
+        ...fields,
+        dirty: item.dirty || (markDirty && !item.sample),
+        editRevision: item.editRevision + Number(markDirty && !item.sample),
+      }
+    }))
+  }
 
-    if (persist) {
-      setDirtyRevision(value => value + 1)
+  async function saveWorkspace() {
+    if (!project || project.sample || project.saving || !project.dirty) return
+    const key = project.workspaceKey
+    const replace = fields => setProjects(previous =>
+      previous.map(item => item.workspaceKey === key ? { ...item, ...(typeof fields === "function" ? fields(item) : fields) } : item)
+    )
+    if (!project.name.trim()) {
+      replace({ saveError: 'Enter a project name.' })
+      return
+    }
+    replace({ saving: true, saveError: '' })
+    try {
+      const saved = await saveProject(project)
+      replace(item => ({
+        id: saved.id, version: saved.version, updatedAt: saved.updated_at,
+        dirty: item.editRevision !== project.editRevision, saving: false,
+      }))
+    } catch (error) {
+      replace({ saving: false, saveError: error.message })
     }
   }
 
@@ -534,7 +514,7 @@ function App() {
   const savedProjects = projects
     .map((item, index) => ({ item, index }))
     .filter(({ item }) =>
-      Boolean(item.id) &&
+      (Boolean(item.id) || item.dirty) &&
       !item.sample &&
       !isMockProject(item)
     )
@@ -594,6 +574,8 @@ function App() {
             <button
               className="plain"
               onClick={() => {
+                if (projects.some(item => item.saving)) return
+                if (hasUnsavedWork && !window.confirm('Sign out and discard unsaved project changes?')) return
                 clearToken()
                 setAuthenticated(false)
               }}
@@ -604,6 +586,10 @@ function App() {
         </div>
       </header>
 
+      {loadError && <div className="notice error" role="alert">
+        Could not load saved projects. {loadError}
+        <button className="secondary" onClick={() => setReloadCount(count => count + 1)}>Retry</button>
+      </div>}
       {/* My Projects page */}
       {view === 'projects' ? (
         <main className="home projects-page">
@@ -622,7 +608,7 @@ function App() {
               <h2>Saved projects ({savedProjects.length})</h2>
             </div>
 
-            {savedProjects.length === 0 ? (
+            {loadingProjects ? <p role="status">Loading saved projects…</p> : savedProjects.length === 0 ? (
               <p className="empty-projects">
                 No saved projects yet. Analyze a client request to get started.
               </p>
@@ -630,7 +616,7 @@ function App() {
               <div className="projects-grid">
                 {savedProjects.map(({ item, index }) => (
                   <button
-                    key={item.id}
+                    key={item.workspaceKey}
                     type="button"
                     className="project-card"
                     onClick={() => navigate(index)}
@@ -642,6 +628,8 @@ function App() {
 
                     <span className="project-name">
                       {getProjectTitle(item)}
+                      <small>{item.status} · {item.dirty ? 'Unsaved changes' :
+                        item.updatedAt ? new Date(item.updatedAt).toLocaleString() : 'New project'}</small>
                     </span>
 
                     <ArrowUpRight
@@ -657,9 +645,10 @@ function App() {
       ) : project ? (
         // Existing project review screen.
         <Review
-          key={active}
+          key={project.workspaceKey}
           project={project}
           patch={patch}
+          save={saveWorkspace}
           edit={editRequest}
           start={() => {
             setText('')
@@ -701,8 +690,8 @@ function App() {
               <h3>Prepare your response</h3>
               <p>
                 Copy the questions for your client. Review the checklist,
-                edit the project brief, and download a copy before
-                refreshing or leaving this tab.
+                then save the project to keep your edits between sessions.
+                Download the brief when you need a text copy.
               </p>
             </div>
           ) : (
@@ -735,9 +724,9 @@ function App() {
                     className="icon-btn"
                     aria-label={'Remove brief ' + (index + 1)}
                     onClick={() => {
-                      setProjects(previous =>
-                        previous.filter((_, i) => i !== index)
-                      )
+                      if (item.saving) return
+                      if (item.dirty && !window.confirm('Remove this brief and discard unsaved changes?')) return
+                      setProjects(previous => previous.filter((_, i) => i !== index))
 
                       if (index === active) {
                         setActive(null)
