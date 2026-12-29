@@ -1,4 +1,3 @@
-::: {align="center"}
 # BriefReady
 
 ### From client requests to clear, reviewable project briefs.
@@ -661,7 +660,6 @@ open source.
 
 ------------------------------------------------------------------------
 
-::: {align="center"}
 ### BriefReady
 
 **Make the request clear before making the commitment.**
