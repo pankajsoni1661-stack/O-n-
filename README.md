@@ -307,3 +307,110 @@ These are roadmap goals; they should not be interpreted as all being completed.
 **From unclear requirements to clear, structured and actionable project briefs.**
 
 Built with React, FastAPI, Python and Google Gemini.
+
+
+## 12. Persistent Projects and Client Reply Review (Round 3)
+
+The backend now exposes a SQLite-backed workflow for saving project requests and briefs,
+recording immutable brief snapshots, interpreting client replies, and requiring an explicit
+human decision before a proposed change is applied.
+
+### Project endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/v1/projects` | Create a saved project and initial brief version |
+| GET | `/api/v1/projects` | List saved projects |
+| GET | `/api/v1/projects/{id}` | Retrieve a saved project |
+| PUT | `/api/v1/projects/{id}/brief` | Save a manual brief edit as a new version |
+| GET | `/api/v1/projects/{id}/versions` | List brief snapshots |
+
+### Client reply approval
+
+1. Submit a client reply to `POST /api/v1/projects/{id}/replies`.
+2. The configured LLM interprets the reply and returns a proposed brief plus a change list.
+3. The proposal is stored with status `pending`; the current brief is not changed.
+4. A reviewer calls `POST /api/v1/projects/{id}/proposals/{proposal_id}/decision` with
+   `accept`, `edit` (and an edited brief), or `reject`.
+5. Accept/edit creates a new brief version. Reject leaves the active brief unchanged.
+   A proposal can be decided only once.
+
+Example decision body:
+
+```json
+{
+  "decision": "edit",
+  "edited_brief": {"overview": "Reviewed project scope"},
+  "note": "Adjusted the proposed deadline wording"
+}
+```
+
+### Configuration
+
+- `BRIEFREADY_DB_PATH`: optional path to the SQLite database (default: `backend/briefready.db`).
+- `CORS_ORIGINS`: comma-separated allowed frontend origins (default: local Vite and React development origins).
+- Run the backend with the same AI engine environment configuration described above.
+
+### Important deployment limitation
+
+These workflow endpoints currently have **no authentication or per-user project ownership checks**.
+They are suitable for local development and controlled evaluation only. Do not expose them to
+the public internet or store real client data until authentication, authorization/tenant isolation,
+database backups, secret management, rate limits, and deployment-specific CORS have been added.
+SQLite is a development default; use a managed PostgreSQL deployment and a reviewed migration
+strategy for multi-instance production. AI-generated changes are proposals, not trusted commands;
+a human must review them before application.
+
+### Evidence classification
+
+`POST /api/v1/evidence/assess` accepts the original request and a list of claims.
+It returns one of four labels: `directly_stated`, `reasonably_inferred`,
+`unsupported_assumption`, or `needs_clarification`. Any quote returned as direct
+evidence is independently checked against the source text; a direct-statement label
+without a verifiable quote is downgraded to unsupported. The result still requires
+human review and is not a guarantee of semantic correctness.
+
+
+## Round 3 workspace integration
+
+The React workspace now saves non-example analyses through the backend project API, reloads saved projects when the workspace opens, and autosaves edits to the brief, checklist and client-question list. The **Client replies** tab submits a reply, displays stored proposals, and offers explicit Accept, Edit or Reject actions. Accepted or edited proposals are saved as a new brief version. The **Analysis** tab also offers an advisory evidence-classification pass.
+
+### API routes
+
+- `POST /api/v1/projects` — save an analysis and initial brief.
+- `GET /api/v1/projects` and `GET /api/v1/projects/{project_id}` — retrieve saved projects.
+- `PUT /api/v1/projects/{project_id}/brief` — save a brief snapshot.
+- `GET /api/v1/projects/{project_id}/versions` — retrieve brief history.
+- `POST /api/v1/projects/{project_id}/replies` — interpret a client reply and create a pending proposal.
+- `GET /api/v1/projects/{project_id}/proposals` — retrieve proposals and decisions.
+- `POST /api/v1/projects/{project_id}/proposals/{proposal_id}/decision` — accept, edit or reject a proposal.
+- `POST /api/v1/evidence/assess` — classify claims against source text.
+
+### Frontend environment
+
+Set `VITE_API_BASE_URL` to the backend origin when the frontend and backend are deployed separately, for example `https://your-api-host.example` (do not append `/api/v1`). During local Vite development, `vite.config.js` proxies `/analyze` and `/api` to `http://127.0.0.1:8000`.
+
+### Automated checks
+
+GitHub Actions runs the backend pytest suite and the frontend production build on pull requests and pushes to `main` or `feature/**` branches.
+
+
+## Account authentication and project isolation
+
+The Round 3 branch now includes account registration and sign-in:
+
+- `POST /api/v1/auth/register` — create an account (minimum 12-character password).
+- `POST /api/v1/auth/login` — sign in and receive a 12-hour bearer access token.
+- `GET /api/v1/auth/me` — retrieve the authenticated account.
+- All project, version, proposal and evidence endpoints require the bearer token.
+- Project reads and mutations are scoped to the authenticated owner. Projects belonging to another account return 404.
+
+Passwords are stored as salted PBKDF2-HMAC-SHA256 hashes. Access tokens are HMAC-SHA256 signed and expire after 12 hours. The frontend stores the access token in session storage and clears it on sign-out or an unauthorized response.
+
+### Required deployment configuration
+
+Copy `backend/.env.example` to `backend/.env` for local development. In production, set `ENVIRONMENT=production`, generate a unique `BRIEFREADY_SECRET_KEY` with at least 32 characters, set a persistent `BRIEFREADY_DB_PATH`, restrict `CORS_ORIGINS` to the deployed frontend origin, and terminate traffic with HTTPS. Never commit `.env` files or real secrets.
+
+### Remaining production infrastructure work
+
+This iteration adds authentication and ownership enforcement, but the current workflow data layer still uses SQLite. Before a multi-instance production launch, migrate workflow storage to managed PostgreSQL, add automated backups/restore testing, rate limiting, email verification/password reset, token revocation/refresh, security monitoring and deployment health checks. Legacy projects created before account ownership was enabled are not automatically assigned to a new user; back them up and perform an explicit administrator-reviewed ownership migration if needed.

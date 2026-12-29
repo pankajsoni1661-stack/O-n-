@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { listProposals, submitClientReply, decideClientProposal, assessEvidence } from './engine'
 import {
   ArrowLeft, Check, CircleCheck, CircleHelp, ClipboardCheck, Copy, Download,
   FileText, ListChecks, MessagesSquare, Plus, ScanSearch, Search, TriangleAlert,
@@ -43,6 +44,23 @@ function Original({ source, focus }) {
 }
 
 function Findings({ data, focus, setFocus }) {
+  const [evidence, setEvidence] = useState([])
+  const [checking, setChecking] = useState(false)
+  const [evidenceError, setEvidenceError] = useState('')
+  async function runEvidenceReview() {
+    const claims = [
+      ...data.confirmed_requirements.map(item => item.description),
+      ...data.unclear_requirements.map(item => item.description),
+      ...data.unverified_requirements.map(item => item.description),
+    ].filter(Boolean).slice(0, 100)
+    if (!claims.length) return
+    setChecking(true); setEvidenceError('')
+    try {
+      const result = await assessEvidence(data.original_request, claims)
+      setEvidence(result.assessments || [])
+    } catch (error) { setEvidenceError(error.message) }
+    finally { setChecking(false) }
+  }
   const groups = [
     { title: 'Confirmed', tone: 'green', icon: CircleCheck, rows: data.confirmed_requirements },
     { title: 'Unclear', tone: 'amber', icon: CircleHelp, rows: data.unclear_requirements },
@@ -50,6 +68,22 @@ function Findings({ data, focus, setFocus }) {
   ]
   const notes = data.validation?.warnings || []
   return <div className="findings">
+    <section className="group">
+      <div className="result-head">
+        <h3>Evidence quality review</h3>
+        <button className="secondary" disabled={checking} onClick={runEvidenceReview}>
+          {checking ? 'Checking…' : 'Classify evidence'}
+        </button>
+      </div>
+      <p className="muted">AI classifications are advisory. Source quotes are checked separately; review every result.</p>
+      {evidenceError && <p className="notice error">{evidenceError}</p>}
+      {evidence.map((item, index) => <div className="finding" key={index}>
+        <strong>{item.classification.replaceAll('_', ' ')}</strong>
+        <p>{item.claim}</p>
+        {item.evidence_quote && <blockquote>{item.evidence_quote}</blockquote>}
+        <small>{item.evidence_valid ? 'Source quote verified' : 'No verifiable source quote'}</small>
+      </div>)}
+    </section>
     {groups.map(({title, tone, icon: Icon, rows}) => <section key={title} className={'group ' + tone}>
       <h3><Icon size={19}/>{title} <b>{rows.length}</b></h3>
       {!rows.length && <p className="muted">No items identified.</p>}
@@ -154,8 +188,107 @@ function Checklist({ project, patch }) {
   </>
 }
 
+
+function ClientReplies({ project, patch }) {
+  const [reply, setReply] = useState('')
+  const [proposals, setProposals] = useState([])
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [editId, setEditId] = useState(null)
+  const [editText, setEditText] = useState('')
+
+  async function refresh() {
+    if (project.id) setProposals(await listProposals(project.id))
+  }
+  useEffect(() => {
+    let active = true
+    if (project.id) listProposals(project.id).then(rows => {
+      if (active) setProposals(rows)
+    }).catch(err => setError(err.message))
+    return () => { active = false }
+  }, [project.id])
+
+  async function submit(event) {
+    event.preventDefault()
+    if (!project.id || !reply.trim()) return
+    setBusy(true); setError('')
+    try {
+      await submitClientReply(project.id, reply.trim())
+      setReply('')
+      await refresh()
+    } catch (err) { setError(err.message) }
+    finally { setBusy(false) }
+  }
+
+  async function decide(proposal, decision) {
+    setBusy(true); setError('')
+    try {
+      let edited = null
+      if (decision === 'edit') {
+        try { edited = JSON.parse(editText) }
+        catch { throw new Error('Edited brief must be valid JSON.') }
+        if (!edited || Array.isArray(edited) || typeof edited !== 'object')
+          throw new Error('Edited brief must be a JSON object.')
+      }
+      const decisionResult = await decideClientProposal(project.id, proposal.id, decision, edited,
+        decision === 'edit' ? 'Human-reviewed edited proposal' : 'Human reviewer decision')
+      if (decisionResult.brief_updated && decisionResult.brief) {
+        patch({
+          draft: decisionResult.brief.draft ?? project.draft,
+          completed: decisionResult.brief.completed ?? project.completed,
+          questions: decisionResult.brief.questions ?? project.questions,
+        }, false)
+      }
+      setEditId(null); setEditText('')
+      await refresh()
+    } catch (err) { setError(err.message) }
+    finally { setBusy(false) }
+  }
+
+  if (!project.id) return <p className="muted">Save this analysis to the server before reviewing client replies. Saved analyses can accept replies and retain decisions.</p>
+  return <section className="client-replies">
+    <h2>Client reply review</h2>
+    <p className="muted">Submit a client response. AI will prepare a proposal; it will not change the active brief until you approve it.</p>
+    <form onSubmit={submit}>
+      <label htmlFor="client-reply">Client's reply</label>
+      <textarea id="client-reply" rows={4} value={reply} onChange={event => setReply(event.target.value)}
+        placeholder="Paste the client's feedback or requested changes…" />
+      <button className="primary" type="submit" disabled={busy || reply.trim().length < 2}>
+        {busy ? 'Working…' : 'Interpret reply'}
+      </button>
+    </form>
+    {error && <p className="notice error" role="alert">{error}</p>}
+    <h3>Saved proposals</h3>
+    {!proposals.length && <p className="muted">No client replies have been submitted yet.</p>}
+    {proposals.map(proposal => <article className="finding" key={proposal.id}>
+      <div className="flex items-center justify-between gap-2">
+        <strong>Proposal · {proposal.status}</strong>
+        <span className="priority">v{proposal.id.slice(0, 8)}</span>
+      </div>
+      <p>{(proposal.changes || []).length} suggested change(s)</p>
+      <pre className="proposal-json">{JSON.stringify(proposal.changes, null, 2)}</pre>
+      {proposal.status === 'pending' && <>
+        <div className="actions">
+          <button className="secondary" disabled={busy} onClick={() => decide(proposal, 'accept')}>Accept</button>
+          <button className="secondary" disabled={busy} onClick={() => decide(proposal, 'reject')}>Reject</button>
+          <button className="secondary" disabled={busy} onClick={() => {
+            setEditId(proposal.id)
+            setEditText(JSON.stringify(proposal.proposed_brief, null, 2))
+          }}>Edit before accepting</button>
+        </div>
+        {editId === proposal.id && <>
+          <label>Edited proposed brief (JSON)</label>
+          <textarea rows={10} value={editText} onChange={event => setEditText(event.target.value)} />
+          <button className="primary" disabled={busy} onClick={() => decide(proposal, 'edit')}>Save edited brief</button>
+        </>}
+      </>}
+      {proposal.decision_note && <p className="muted">Decision note: {proposal.decision_note}</p>}
+    </article>)}
+  </section>
+}
+
 const tabs = [
-  ['Analysis', ScanSearch], ['Brief', FileText], ['Questions', MessagesSquare], ['Checklist', ListChecks],
+  ['Analysis', ScanSearch], ['Brief', FileText], ['Questions', MessagesSquare], ['Checklist', ListChecks], ['Client replies', MessagesSquare],
 ]
 
 export default function Review({ project, edit, start, patch }) {
@@ -184,6 +317,7 @@ export default function Review({ project, edit, start, patch }) {
           {tab === 'Brief' && <Draft project={project} patch={patch}/>}
           {tab === 'Questions' && <Questions project={project} patch={patch}/>}
           {tab === 'Checklist' && <Checklist project={project} patch={patch}/>}
+          {tab === 'Client replies' && <ClientReplies project={project} patch={patch} />}
         </div>
       </section>
     </div>

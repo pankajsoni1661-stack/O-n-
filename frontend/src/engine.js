@@ -71,12 +71,111 @@ export function buildDraft(data) {
   return paragraphs.filter(Boolean).join('\n\n')
 }
 
-export function createProject(data, sample) {
+export function createProject(data, sample, saved = null) {
+  const stored = saved?.brief || {}
+  const source = saved?.analysis || data
   return {
-    data,
-    sample,
-    draft: buildDraft(data),
-    completed: [],
-    questions: data.clarification_questions.map(q => q.question),
+    id: saved?.id || null,
+    data: source,
+    sample: Boolean(sample),
+    draft: typeof stored.draft === 'string' ? stored.draft : buildDraft(source),
+    completed: Array.isArray(stored.completed) ? stored.completed : [],
+    questions: Array.isArray(stored.questions) ? stored.questions : source.clarification_questions.map(q => q.question),
   }
+}
+
+async function api(path, options = {}) {
+  let response
+  try {
+    response = await fetch(base + path, {
+      ...options,
+      headers: { 'Content-Type': 'application/json', ...(getToken() ? { Authorization: 'Bearer ' + getToken() } : {}), ...(options.headers || {}) },
+    })
+  } catch {
+    throw new Error('Could not reach the BriefReady API.')
+  }
+  if (!response.ok) {
+    const detail = await response.json().catch(() => ({}))
+    throw new Error(detail.detail || `BriefReady API error (${response.status}).`)
+  }
+  return response.status === 204 ? null : response.json()
+}
+
+export async function listProjects() {
+  return api('/api/v1/projects')
+}
+
+export async function saveProject(data, project) {
+  return api('/api/v1/projects', {
+    method: 'POST',
+    body: JSON.stringify({
+      name: (data.project_overview || data.original_request.slice(0, 80) || 'Untitled project').slice(0, 160),
+      original_request: data.original_request,
+      analysis: data,
+      brief: {
+        draft: project.draft,
+        completed: project.completed,
+        questions: project.questions,
+        project_brief: data.project_brief,
+      },
+    }),
+  })
+}
+
+export async function updateProjectBrief(projectId, brief) {
+  return api(`/api/v1/projects/${encodeURIComponent(projectId)}/brief?note=Saved%20workspace%20edits`, {
+    method: 'PUT',
+    body: JSON.stringify(brief),
+  })
+}
+
+
+export async function listProposals(projectId) {
+  return api(`/api/v1/projects/${encodeURIComponent(projectId)}/proposals`)
+}
+
+export async function submitClientReply(projectId, replyText) {
+  return api(`/api/v1/projects/${encodeURIComponent(projectId)}/replies`, {
+    method: 'POST',
+    body: JSON.stringify({ reply_text: replyText }),
+  })
+}
+
+export async function decideClientProposal(projectId, proposalId, decision, editedBrief = null, note = '') {
+  return api(`/api/v1/projects/${encodeURIComponent(projectId)}/proposals/${encodeURIComponent(proposalId)}/decision`, {
+    method: 'POST',
+    body: JSON.stringify({ decision, edited_brief: editedBrief, note }),
+  })
+}
+
+export async function assessEvidence(originalRequest, claims) {
+  return api('/api/v1/evidence/assess', {
+    method: 'POST',
+    body: JSON.stringify({ original_request: originalRequest, claims }),
+  })
+}
+
+
+// Authentication helpers used by the sign-in screen and authenticated API calls.
+const TOKEN_KEY = 'briefready_access_token'
+
+export function getToken() {
+  return window.sessionStorage.getItem(TOKEN_KEY)
+}
+
+export function clearToken() {
+  window.sessionStorage.removeItem(TOKEN_KEY)
+}
+
+export async function authenticate(email, password, register = false) {
+  const response = await fetch(base + (register ? '/api/v1/auth/register' : '/api/v1/auth/login'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password }),
+  })
+  const payload = await response.json().catch(() => ({}))
+  if (!response.ok) throw new Error(payload.detail || 'Authentication failed.')
+  if (!payload.access_token || !payload.user) throw new Error('The server returned an invalid authentication response.')
+  window.sessionStorage.setItem(TOKEN_KEY, payload.access_token)
+  return payload.user
 }

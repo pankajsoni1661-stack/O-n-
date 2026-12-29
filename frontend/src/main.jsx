@@ -9,7 +9,8 @@ import '@fontsource-variable/dm-sans/wght.css'
 import '@fontsource-variable/source-serif-4/wght-italic.css'
 import './style.css'
 import samples from './examples.json'
-import { analyze, createProject } from './engine'
+import { analyze, createProject, listProjects, saveProject, updateProjectBrief, getToken, clearToken } from './engine'
+import Auth from './Auth'
 import { Plane, Notes } from './Artwork'
 import Review from './Review'
 
@@ -169,26 +170,67 @@ function Composer({ text, setText, openResult }) {
 
 function App() {
   const [text, setText] = useState('')
+  const [authenticated, setAuthenticated] = useState(Boolean(getToken()))
   const [projects, setProjects] = useState([])
   const [active, setActive] = useState(null)
   const [modal, setModal] = useState('')
+  const [dirtyRevision, setDirtyRevision] = useState(0)
   const project = projects[active]
+
+  useEffect(() => {
+    if (!authenticated) { setProjects([]); setActive(null); return }
+    let cancelled = false
+    listProjects().then(rows => {
+      if (!cancelled && Array.isArray(rows)) {
+        setProjects(rows.map(row => createProject(row.analysis, false, row)))
+      }
+    }).catch(error => console.error('Could not load saved BriefReady projects:', error))
+    return () => { cancelled = true }
+  }, [authenticated])
+
+  useEffect(() => {
+    if (!dirtyRevision || active === null) return
+    const current = projects[active]
+    if (!current?.id) return
+    const timer = setTimeout(() => {
+      updateProjectBrief(current.id, {
+        draft: current.draft,
+        completed: current.completed,
+        questions: current.questions,
+        project_brief: current.data.project_brief,
+      }).catch(error => console.error('Could not save workspace edits:', error))
+    }, 700)
+    return () => clearTimeout(timer)
+  }, [dirtyRevision, projects, active])
   function navigate(index) {
     setActive(index)
     setModal('')
     window.scrollTo(0, 0)
   }
-  function openResult(data, sample) {
-    setProjects(previous => [createProject(data, sample), ...previous])
+  async function openResult(data, sample) {
+    const item = createProject(data, sample)
+    setProjects(previous => [item, ...previous])
     navigate(0)
+    if (!sample) {
+      try {
+        const saved = await saveProject(data, item)
+        setProjects(previous => previous.map(project => project === item ? { ...project, id: saved.id } : project))
+      } catch (error) {
+        console.error('Analysis completed, but project persistence failed:', error)
+        window.alert('The analysis is ready, but it could not be saved to the server. Check that the backend is running.')
+      }
+    }
   }
   function editRequest() {
     if (project) setText(project.data.original_request)
     navigate(null)
   }
-  function patch(fields) {
+  function patch(fields, persist = true) {
     setProjects(previous => previous.map((item, i) => i === active ? { ...item, ...fields } : item))
+    if (persist) setDirtyRevision(value => value + 1)
   }
+
+  if (!authenticated) return <><header className="mast"><div className="mast-inner"><div className="brand"><img src="/brief.svg" alt=""/>BriefReady</div></div></header><Auth onAuthenticated={() => setAuthenticated(true)} /></>
 
   return <>
     <header className="mast">
@@ -198,7 +240,7 @@ function App() {
           <button className="current" aria-current="page" onClick={editRequest}><PenLine size={17}/>Workspace</button>
           <button onClick={() => setModal('Recent briefs')} aria-label="Recent briefs"><History size={18}/><span>Recent briefs</span></button>
         </nav>
-        <button className="help" onClick={() => setModal('How it works')} aria-label="How it works"><CircleHelp size={18}/><span>How it works</span></button>
+        <div className="mast-actions"><button className="help" onClick={() => setModal('How it works')} aria-label="How it works"><CircleHelp size={18}/><span>How it works</span></button><button className="plain" onClick={() => { clearToken(); setAuthenticated(false) }}>Sign out</button></div>
       </div>
     </header>
     {project ? <Review key={active} project={project} patch={patch} edit={editRequest}
