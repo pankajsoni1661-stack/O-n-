@@ -30,7 +30,22 @@ _SECTIONS = [
 def generate_brief(result: AnalysisResult) -> ProjectBrief:
     sections: dict[str, list[BriefItem]] = {name: [] for name in _SECTIONS}
 
+    conflict_spans = [
+        (statement.evidence_start, statement.evidence_end)
+        for conflict in result.contradictions for statement in conflict.statements
+        if statement.evidence_valid and statement.evidence_start is not None and statement.evidence_end is not None
+    ]
+    blocked_ids = set()
     for r in result.confirmed_requirements:
+        if r.evidence_start is not None and r.evidence_end is not None and any(
+            r.evidence_start < end and start < r.evidence_end for start, end in conflict_spans
+        ):
+            blocked_ids.add(r.id)
+            sections["unresolved"].append(BriefItem(
+                text=r.description + " (resolve conflicting instructions with the client)",
+                requirement_ids=[r.id], status="unclear",
+            ))
+            continue
         section, prefix = _ROUTING.get(r.category, ("dependencies", "Other: "))
         sections[section].append(BriefItem(text=prefix + r.description, requirement_ids=[r.id], status="confirmed"))
 
@@ -64,6 +79,11 @@ def generate_brief(result: AnalysisResult) -> ProjectBrief:
 
     for ac in result.acceptance_criteria:
         sections["acceptance_criteria"].append(
-            BriefItem(text=ac.text, requirement_ids=list(ac.related_ids), status=ac.approval_status))
+            BriefItem(
+                text=ac.text, requirement_ids=list(ac.related_ids),
+                status="needs_client_approval" if blocked_ids.intersection(ac.related_ids) else ac.approval_status,
+            ))
 
-    return ProjectBrief(overview=result.project_overview, **sections)
+    overview = ("Review the conflicting instructions before committing to the project scope."
+                if blocked_ids else result.project_overview)
+    return ProjectBrief(overview=overview, **sections)
