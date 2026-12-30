@@ -1,22 +1,29 @@
-
-import os
+﻿import os
 import sys
 from pathlib import Path
+
+from dotenv import load_dotenv
+
+# Resolve project directories.
+APP_DIR = Path(__file__).resolve().parent
+BACKEND_DIR = APP_DIR.parent
+PROJECT_ROOT = BACKEND_DIR.parent
+
+# Load backend/.env BEFORE importing modules that read environment variables.
+load_dotenv(BACKEND_DIR / ".env")
+
+# Locate the existing AI engine.
+AI_ENGINE_PATH = PROJECT_ROOT / "ai_engine"
+if str(AI_ENGINE_PATH) not in sys.path:
+    sys.path.insert(0, str(AI_ENGINE_PATH))
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
+# Import only after environment configuration.
 from app.workflows import router as workflows_router
 
-# Locate the existing AI engine.
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-AI_ENGINE_PATH = PROJECT_ROOT / "ai_engine"
-
-# Ensure Python imports the AI engine's backend package.
-sys.path.insert(0, str(AI_ENGINE_PATH))
-
-# Import the existing AI engine.
 from backend import (
     analyze_request,
     InvalidRequestError,
@@ -31,7 +38,6 @@ app = FastAPI(
     version="1.0.0",
 )
 
-# Configurable CORS origins.
 allowed_origins = [
     origin.strip()
     for origin in os.getenv(
@@ -53,7 +59,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Register the authenticated workflow API once; it owns all /api/v1/projects routes.
 app.include_router(workflows_router)
 
 

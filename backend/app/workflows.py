@@ -1,4 +1,4 @@
-"""Persistent project, client-reply proposal and approval workflow.
+﻿"""Persistent project, client-reply proposal and approval workflow.
 
 SQLite is the current storage backend. Authentication and per-user project ownership are enforced by this API. Configure BRIEFREADY_SECRET_KEY in production; use a managed database and HTTPS for deployment.
 """
